@@ -1,0 +1,74 @@
+{
+  "case": "VALID-R-0147",
+  "title": "Replicated read package — CT chest, 2021-10-12",
+  "generatedAt": "2026-12-02T00:43:43.424Z",
+  "attestation": "Each item lists source system, retrieval standard, timestamp, and SHA-256. Items that could not be recovered are disclosed. The reviewer package hash below must match the archive copy.",
+  "packageHash": "357d76a9dc575036a9df7635a3d738244d405a28938ff5faecf52b72091a1fc2",
+  "items": [
+    {
+      "id": "dicom-series",
+      "label": "CT chest series (120 instances, 2.5 mm axial)",
+      "source": "PACS via DICOMweb WADO-RS",
+      "standard": "DICOM PS3.18",
+      "retrievedAt": "2026-12-02T00:43:43.424Z",
+      "sha256": "357d76a9dc575036a9df7635a3d738244d405a28938ff5faecf52b72091a1fc2",
+      "status": "verified"
+    },
+    {
+      "id": "order",
+      "label": "Imaging order ORM^O01 (reason for exam)",
+      "source": "RIS interface archive",
+      "standard": "HL7 v2.5.1",
+      "retrievedAt": "2026-12-02T00:43:43.424Z",
+      "sha256": "7a552d1859a172ca4b91905797e02a45106a0e0f81369b287557c1a19f54e7a9",
+      "status": "verified"
+    },
+    {
+      "id": "prior-cxr",
+      "label": "Prior report: XR CHEST 2V (2020-03-18)",
+      "source": "EHR via FHIR R4 DiagnosticReport",
+      "standard": "FHIR R4",
+      "retrievedAt": "2026-12-02T00:43:43.424Z",
+      "sha256": "fa166a0cefd1c23a920e498fedcce3337453f0a9f2ae9b7fbceb9d631c3aedd9",
+      "status": "verified"
+    },
+    {
+      "id": "chart",
+      "label": "Chart context at T0 (problems, meds, labs, allergy)",
+      "source": "EHR via FHIR R4",
+      "standard": "FHIR R4",
+      "retrievedAt": "2026-12-02T00:43:43.424Z",
+      "sha256": "ae9fc8f9e4e6f1e60de04eaf82836abbc647baa0a54130de77bcfc93f3ebb87c",
+      "status": "verified"
+    },
+    {
+      "id": "audit",
+      "label": "PACS/RIS receipt + access log (availability at T0)",
+      "source": "PACS audit trail",
+      "standard": "ATNA/syslog export",
+      "retrievedAt": "2026-12-02T00:43:43.424Z",
+      "sha256": "76f87db5a064f900780ac8e576075adf906b2daf272097037d848dc80417f3df",
+      "status": "verified"
+    },
+    {
+      "id": "gsps",
+      "label": "Saved presentation state / hanging protocol",
+      "source": "PACS",
+      "standard": "DICOM GSPS",
+      "retrievedAt": null,
+      "sha256": null,
+      "status": "partial",
+      "note": "Reader's workstation preset was not archived; default lung/mediastinal presets substituted and disclosed."
+    },
+    {
+      "id": "outside-prior",
+      "label": "Outside CT chest (2019, CD import)",
+      "source": "—",
+      "standard": "—",
+      "retrievedAt": null,
+      "sha256": null,
+      "status": "missing",
+      "note": "Referenced in the 2021 clinical note; never ingested into PACS. Absence disclosed to all parties; also absent for replicated readers."
+    }
+  ]
+}
