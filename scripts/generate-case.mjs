@@ -179,17 +179,19 @@ console.log("Pass 2/4: vessels…");
 function paintSphere(umm, vmm, zmm, rMm, hu) {
   const x0 = umm / (FOV_MM / 2), y0 = vmm / (FOV_MM / 2);
   const cx = ((x0 + 1) / 2) * (NX - 1), cy = ((y0 + 1) / 2) * (NY - 1), cz = zmm / SLICE_MM;
-  const rp = rMm / PX_MM, rz = rMm / SLICE_MM;
+  const rEff = Math.max(rMm, 1.15);          // keep peripheral vessels above voxel size
+  const rp = rEff / PX_MM, rz = rEff / SLICE_MM;
   for (let z = Math.max(0, Math.floor(cz - rz - 1)); z <= Math.min(NZ - 1, Math.ceil(cz + rz + 1)); z++) {
     for (let y = Math.max(0, Math.floor(cy - rp - 1)); y <= Math.min(NY - 1, Math.ceil(cy + rp + 1)); y++) {
       for (let x = Math.max(0, Math.floor(cx - rp - 1)); x <= Math.min(NX - 1, Math.ceil(cx + rp + 1)); x++) {
-        const dMm = Math.hypot((x - cx) * PX_MM, (y - cy) * PX_MM, (z - cz) * SLICE_MM);
+        // compress z-distance: emulates partial-volume fattening of in-plane cross-sections
+        const dMm = Math.hypot((x - cx) * PX_MM, (y - cy) * PX_MM, (z - cz) * SLICE_MM * 0.55);
         const i = z * NX * NY + y * NX + x;
         if (vol[i] > -500) continue;            // only paint inside aerated lung
-        if (dMm <= rMm) vol[i] = Math.max(vol[i], hu);
-        else if (dMm <= rMm + 1.2) {
-          const w = 1 - (dMm - rMm) / 1.2;
-          vol[i] = Math.max(vol[i], Math.round(-868 + (hu + 868) * w * 0.7));
+        if (dMm <= rEff) vol[i] = Math.max(vol[i], hu);
+        else if (dMm <= rEff + 1.2) {
+          const w = 1 - (dMm - rEff) / 1.2;
+          vol[i] = Math.max(vol[i], Math.round(-868 + (hu + 868) * w * 0.8));
         }
       }
     }
@@ -200,36 +202,39 @@ function walkBranch(side, start, dir, radiusMm, depth) {
   let [u, v, zf] = start;
   let [du, dv, dz] = dir;
   let r = radiusMm;
-  for (let step = 0; step < 220 && r > 0.55; step++) {
+  const hilumU = side * 0.17, hilumV = 0.07, hilumZ = 0.47;
+  for (let step = 0; step < 320 && r > 0.5; step++) {
     const umm = u * (FOV_MM / 2), vmm = v * (FOV_MM / 2), zmm = zf * (NZ - 1) * SLICE_MM;
     if (!inLung(u, v, zf, side) && step > 4) break;
     paintSphere(umm, vmm, zmm, r, Math.round(10 - r * 8));
-    // advance ~1.3 mm with jitter + gentle outward/peripheral bias
+    // advance ~1.3 mm: small jitter + persistent radial drift away from the hilum
     const stepMm = 1.3;
-    du += (rand() - 0.5) * 0.25 + side * 0.012;
-    dv += (rand() - 0.5) * 0.25;
-    dz += (rand() - 0.5) * 0.12;
+    const ru = u - hilumU, rv = v - hilumV, rz2 = (zf - hilumZ) * 1.6;
+    const rn = Math.hypot(ru, rv, rz2) || 1;
+    du += (rand() - 0.5) * 0.15 + (ru / rn) * 0.07;
+    dv += (rand() - 0.5) * 0.15 + (rv / rn) * 0.07;
+    dz += (rand() - 0.5) * 0.08 + (rz2 / rn) * 0.05;
     const n = Math.hypot(du, dv, dz) || 1;
     du /= n; dv /= n; dz /= n;
     u += (du * stepMm) / (FOV_MM / 2);
     v += (dv * stepMm) / (FOV_MM / 2);
     zf += (dz * stepMm) / ((NZ - 1) * SLICE_MM);
-    r *= 0.983;
-    if (depth < 3 && rand() < 0.035) {
-      walkBranch(side, [u, v, zf], [du + (rand() - 0.5), dv + (rand() - 0.5), dz + (rand() - 0.5) * 0.6], r * 0.68, depth + 1);
+    r *= 0.990;
+    if (depth < 4 && rand() < 0.05) {
+      walkBranch(side, [u, v, zf], [du + (rand() - 0.5), dv + (rand() - 0.5), dz + (rand() - 0.5) * 0.6], r * 0.7, depth + 1);
     }
   }
 }
 
 for (const side of [-1, 1]) {
   const hilumU = side * 0.17, hilumV = 0.07;
-  for (let b = 0; b < 26; b++) {
+  for (let b = 0; b < 40; b++) {
     const toward = b % 2 === 0 ? 1 : -1; // alternate cranial/caudal
     walkBranch(
       side,
-      [hilumU + (rand() - 0.5) * 0.05, hilumV + (rand() - 0.5) * 0.08, 0.47 + (rand() - 0.5) * 0.06],
-      [side * (0.4 + rand() * 0.7), (rand() - 0.5) * 1.2, toward * (0.35 + rand() * 0.9)],
-      1.6 + rand() * 1.4,
+      [hilumU + (rand() - 0.5) * 0.05, hilumV + (rand() - 0.5) * 0.10, 0.42 + rand() * 0.16],
+      [side * (0.3 + rand() * 0.7), (rand() - 0.5) * 1.2, toward * (0.5 + rand() * 1.0)],
+      1.8 + rand() * 1.6,
       0
     );
   }

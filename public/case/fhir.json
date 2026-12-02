@@ -464,7 +464,7 @@
         "identifier": [
           {
             "system": "urn:dicom:uid",
-            "value": "urn:oid:2.25.199487515397662811044878583345449904941"
+            "value": "urn:oid:2.25.77945018318081093522562227544448786100"
           },
           {
             "system": "urn:ehr:accession",
@@ -479,17 +479,17 @@
         ],
         "description": "CT CHEST WO CONTRAST",
         "numberOfSeries": 1,
-        "numberOfInstances": 120,
+        "numberOfInstances": 133,
         "series": [
           {
-            "uid": "2.25.295913489177865227071911033905199512788",
+            "uid": "2.25.159712573563908422679862319336294402903",
             "number": 2,
             "modality": {
               "system": "http://dicom.nema.org/resources/ontology/DCM",
               "code": "CT"
             },
-            "description": "CHEST 2.5mm AXIAL LUNG",
-            "numberOfInstances": 120,
+            "description": "CHEST AXIAL LUNG",
+            "numberOfInstances": 133,
             "bodySite": {
               "display": "Chest"
             }

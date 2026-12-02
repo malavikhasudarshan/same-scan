@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "generate-case": "node scripts/generate-case.mjs",
+    "fetch-case": "node scripts/fetch-case.mjs",
     "inject-case": "node scripts/inject-case.mjs"
   },
   "dependencies": {

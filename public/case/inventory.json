@@ -1,17 +1,17 @@
 {
   "case": "VALID-R-0147",
   "title": "Replicated read package — CT chest, 2021-10-12",
-  "generatedAt": "2026-12-02T00:43:43.424Z",
+  "generatedAt": "2026-12-02T01:01:46.134Z",
   "attestation": "Each item lists source system, retrieval standard, timestamp, and SHA-256. Items that could not be recovered are disclosed. The reviewer package hash below must match the archive copy.",
-  "packageHash": "357d76a9dc575036a9df7635a3d738244d405a28938ff5faecf52b72091a1fc2",
+  "packageHash": "cd43d4051d7b2d1940b907cdaff0fb425fe9e8313ad9170c2e1b6d980efda298",
   "items": [
     {
       "id": "dicom-series",
-      "label": "CT chest series (120 instances, 2.5 mm axial)",
+      "label": "CT chest series (133 instances, 2.5 mm axial)",
       "source": "PACS via DICOMweb WADO-RS",
       "standard": "DICOM PS3.18",
-      "retrievedAt": "2026-12-02T00:43:43.424Z",
-      "sha256": "357d76a9dc575036a9df7635a3d738244d405a28938ff5faecf52b72091a1fc2",
+      "retrievedAt": "2026-12-02T01:01:46.134Z",
+      "sha256": "cd43d4051d7b2d1940b907cdaff0fb425fe9e8313ad9170c2e1b6d980efda298",
       "status": "verified"
     },
     {
@@ -19,7 +19,7 @@
       "label": "Imaging order ORM^O01 (reason for exam)",
       "source": "RIS interface archive",
       "standard": "HL7 v2.5.1",
-      "retrievedAt": "2026-12-02T00:43:43.424Z",
+      "retrievedAt": "2026-12-02T01:01:46.134Z",
       "sha256": "7a552d1859a172ca4b91905797e02a45106a0e0f81369b287557c1a19f54e7a9",
       "status": "verified"
     },
@@ -28,7 +28,7 @@
       "label": "Prior report: XR CHEST 2V (2020-03-18)",
       "source": "EHR via FHIR R4 DiagnosticReport",
       "standard": "FHIR R4",
-      "retrievedAt": "2026-12-02T00:43:43.424Z",
+      "retrievedAt": "2026-12-02T01:01:46.134Z",
       "sha256": "fa166a0cefd1c23a920e498fedcce3337453f0a9f2ae9b7fbceb9d631c3aedd9",
       "status": "verified"
     },
@@ -37,8 +37,8 @@
       "label": "Chart context at T0 (problems, meds, labs, allergy)",
       "source": "EHR via FHIR R4",
       "standard": "FHIR R4",
-      "retrievedAt": "2026-12-02T00:43:43.424Z",
-      "sha256": "ae9fc8f9e4e6f1e60de04eaf82836abbc647baa0a54130de77bcfc93f3ebb87c",
+      "retrievedAt": "2026-12-02T01:01:46.134Z",
+      "sha256": "4ca9e55e9c9ebb3b80fe84df367ad3fb95cb7142b70a0ffee66dbbf64a638790",
       "status": "verified"
     },
     {
@@ -46,8 +46,26 @@
       "label": "PACS/RIS receipt + access log (availability at T0)",
       "source": "PACS audit trail",
       "standard": "ATNA/syslog export",
-      "retrievedAt": "2026-12-02T00:43:43.424Z",
-      "sha256": "76f87db5a064f900780ac8e576075adf906b2daf272097037d848dc80417f3df",
+      "retrievedAt": "2026-12-02T01:01:46.134Z",
+      "sha256": "807a7cfaa5b10c0fcdadb197f40dffa513047440ccabb184697eee0d794f77ae",
+      "status": "verified"
+    },
+    {
+      "id": "source-imaging",
+      "label": "Source imaging provenance: LIDC-IDRI-0001 re-identified under pseudonym",
+      "source": "TCIA (orig study 246975630178…, orig series 059720603192…)",
+      "standard": "CC BY 3.0 · DOI 10.7937/K9/TCIA.2015.LO9QL9SX",
+      "retrievedAt": "2026-12-02T01:01:46.133Z",
+      "sha256": null,
+      "status": "verified"
+    },
+    {
+      "id": "ground-truth",
+      "label": "Finding ground truth: expert nodule segmentation",
+      "source": "TCIA QIICR annotation (DICOM SEG)",
+      "standard": "DICOM SEG · DOI 10.7937/TCIA.2018.h7umfurq",
+      "retrievedAt": "2026-12-02T01:01:46.134Z",
+      "sha256": null,
       "status": "verified"
     },
     {
