@@ -7,14 +7,18 @@ interface Props {
   imageIds: string[];
   manifest: Manifest;
   reveal: boolean;
-  /** skin-specific overlay accent handled via CSS on the enclosing element */
-  children?: never;
+  /** active left-drag tool */
+  tool?: ViewerTool;
+  /** bump to reset zoom/pan */
+  resetKey?: number;
 }
+
+export type ViewerTool = "wl" | "zoom" | "pan" | "scroll";
 
 let engineSeq = 0;
 const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
 
-export function CTViewer({ imageIds, manifest, reveal }: Props) {
+export function CTViewer({ imageIds, manifest, reveal, tool = "wl", resetKey = 0 }: Props) {
   const elRef = useRef<HTMLDivElement>(null);
   const vpRef = useRef<Types.IStackViewport | null>(null);
   const engineRef = useRef<RenderingEngine | null>(null);
@@ -29,6 +33,8 @@ export function CTViewer({ imageIds, manifest, reveal }: Props) {
   const dragRef = useRef<{ x: number; y: number } | null>(null);
   const revealRef = useRef(reveal);
   revealRef.current = reveal;
+  const toolRef = useRef<ViewerTool>(tool);
+  toolRef.current = tool;
 
   const applyVoi = (ww: number, wl: number) => {
     const vp = vpRef.current;
@@ -123,26 +129,72 @@ export function CTViewer({ imageIds, manifest, reveal }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [imageIds.length]);
 
-  /* left-drag window/level */
+  /* left-drag: behavior depends on the active tool */
   const onPointerDown = (e: React.PointerEvent) => {
     if (e.button !== 0) return;
     dragRef.current = { x: e.clientX, y: e.clientY };
     (e.target as Element).setPointerCapture(e.pointerId);
   };
+  const scrollRemainder = useRef(0);
   const onPointerMove = (e: React.PointerEvent) => {
     if (!dragRef.current) return;
     const dx = e.clientX - dragRef.current.x;
     const dy = e.clientY - dragRef.current.y;
     dragRef.current = { x: e.clientX, y: e.clientY };
-    const next = {
-      ww: clamp(voiRef.current.ww + dx * 8, 10, 4000),
-      wl: clamp(voiRef.current.wl + dy * 4, -1200, 2000),
-    };
-    voiRef.current = next;
-    setVoi(next);
-    applyVoi(next.ww, next.wl);
+    const vp = vpRef.current;
+    if (!vp) return;
+    switch (toolRef.current) {
+      case "wl": {
+        const next = {
+          ww: clamp(voiRef.current.ww + dx * 8, 10, 4000),
+          wl: clamp(voiRef.current.wl + dy * 4, -1200, 2000),
+        };
+        voiRef.current = next;
+        setVoi(next);
+        applyVoi(next.ww, next.wl);
+        break;
+      }
+      case "zoom": {
+        const z = clamp(vp.getZoom() * (1 - dy * 0.005), 0.4, 12);
+        vp.setZoom(z);
+        vp.render();
+        break;
+      }
+      case "pan": {
+        const [px, py] = vp.getPan();
+        vp.setPan([px + dx, py + dy]);
+        vp.render();
+        break;
+      }
+      case "scroll": {
+        scrollRemainder.current += dy;
+        const steps = Math.trunc(scrollRemainder.current / 8);
+        if (steps !== 0) {
+          scrollRemainder.current -= steps * 8;
+          go(steps);
+        }
+        break;
+      }
+    }
   };
   const onPointerUp = () => (dragRef.current = null);
+
+  /* external reset request (toolbar Reset button) */
+  const didMountReset = useRef(false);
+  useEffect(() => {
+    if (!didMountReset.current) {
+      didMountReset.current = true;
+      return;
+    }
+    const vp = vpRef.current;
+    if (!vp) return;
+    vp.resetCamera({ resetPan: true, resetZoom: true });
+    const d = manifest.defaultVoi;
+    voiRef.current = d;
+    setVoi(d);
+    applyVoi(d.ww, d.wl);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resetKey]);
 
   const setPreset = (ww: number, wl: number) => {
     const next = { ww, wl };
@@ -189,7 +241,12 @@ export function CTViewer({ imageIds, manifest, reveal }: Props) {
             <button key={pr.name} onClick={() => setPreset(pr.ww, pr.wl)}>{pr.name}</button>
           ))}
         </div>
-        <div className="hint">wheel: scroll · drag: W/L</div>
+        <div className="hint">
+          {tool === "wl" ? "wheel: scroll · drag: window/level" :
+           tool === "zoom" ? "wheel: scroll · drag: zoom" :
+           tool === "pan" ? "wheel: scroll · drag: pan" :
+           "wheel or drag: scroll stack"}
+        </div>
       </div>
 
       {/* slice slider */}

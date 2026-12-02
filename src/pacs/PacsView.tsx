@@ -1,6 +1,7 @@
+import { useState } from "react";
 import type { CaseData, PacsSkin } from "../types";
 import { Worklist } from "../components/Worklist";
-import { CTViewer } from "../components/CTViewer";
+import { CTViewer, type ViewerTool } from "../components/CTViewer";
 
 interface Props {
   skin: PacsSkin;
@@ -8,26 +9,75 @@ interface Props {
   reveal: boolean;
   studyOpen: boolean;
   setStudyOpen: (b: boolean) => void;
+  notify: (msg: string) => void;
 }
 
-const SKIN_META: Record<PacsSkin, { title: string; tools: string[] }> = {
+interface ToolDef {
+  label: string;
+  kind: ViewerTool | "reset" | "static";
+}
+
+const SKIN_META: Record<PacsSkin, { title: string; tools: ToolDef[] }> = {
   sectra: {
     title: "IDS-7-style diagnostic workstation (demo)",
-    tools: ["Layout", "Stack", "Zoom", "Pan", "W/L", "Measure", "Annotate", "Priors", "Report"],
+    tools: [
+      { label: "Layout", kind: "static" },
+      { label: "Stack", kind: "scroll" },
+      { label: "Zoom", kind: "zoom" },
+      { label: "Pan", kind: "pan" },
+      { label: "W/L", kind: "wl" },
+      { label: "Reset", kind: "reset" },
+      { label: "Measure", kind: "static" },
+      { label: "Annotate", kind: "static" },
+      { label: "Priors", kind: "static" },
+      { label: "Report", kind: "static" },
+    ],
   },
   vue: {
     title: "Vue-style diagnostic viewer (demo)",
-    tools: ["Viewer", "Layout", "Scroll", "Window", "Measure", "Compare", "Key image", "Report"],
+    tools: [
+      { label: "Layout", kind: "static" },
+      { label: "Scroll", kind: "scroll" },
+      { label: "Zoom", kind: "zoom" },
+      { label: "Pan", kind: "pan" },
+      { label: "Window", kind: "wl" },
+      { label: "Reset", kind: "reset" },
+      { label: "Measure", kind: "static" },
+      { label: "Key image", kind: "static" },
+      { label: "Report", kind: "static" },
+    ],
   },
   visage: {
     title: "Visage-7-style viewer (demo)",
-    tools: ["2D", "MPR", "Scroll", "W/L", "ROI", "Snapshot", "Priors", "Dictate"],
+    tools: [
+      { label: "2D", kind: "static" },
+      { label: "MPR", kind: "static" },
+      { label: "Scroll", kind: "scroll" },
+      { label: "Zoom", kind: "zoom" },
+      { label: "Pan", kind: "pan" },
+      { label: "W/L", kind: "wl" },
+      { label: "Reset", kind: "reset" },
+      { label: "ROI", kind: "static" },
+      { label: "Dictate", kind: "static" },
+    ],
   },
 };
 
-export function PacsView({ skin, data, reveal, studyOpen, setStudyOpen }: Props) {
+export function PacsView({ skin, data, reveal, studyOpen, setStudyOpen, notify }: Props) {
   const meta = SKIN_META[skin];
   const s = data.manifest.study;
+  const [tool, setTool] = useState<ViewerTool>("wl");
+  const [resetKey, setResetKey] = useState(0);
+
+  const onTool = (t: ToolDef) => {
+    if (!studyOpen) {
+      notify("Open the study first");
+      return;
+    }
+    if (t.kind === "static") notify(`${t.label}: static in this build`);
+    else if (t.kind === "reset") setResetKey((k) => k + 1);
+    else setTool(t.kind);
+  };
 
   return (
     <div className={`pacs skin-${skin}`}>
@@ -39,7 +89,13 @@ export function PacsView({ skin, data, reveal, studyOpen, setStudyOpen }: Props)
 
       <div className="pacs-toolbar">
         {meta.tools.map((t) => (
-          <button key={t} className="tool">{t}</button>
+          <button
+            key={t.label}
+            className={`tool ${studyOpen && tool === t.kind ? "on" : ""}`}
+            onClick={() => onTool(t)}
+          >
+            {t.label}
+          </button>
         ))}
         <span className="toolbar-spacer" />
         {studyOpen && (
@@ -59,7 +115,10 @@ export function PacsView({ skin, data, reveal, studyOpen, setStudyOpen }: Props)
                 <div>{s.instanceCount} img · {s.sliceThicknessMm} mm</div>
               </div>
             </div>
-            <div className="series-chip disabled">
+            <div
+              className="series-chip disabled"
+              onClick={() => notify("Prior imaging: report only, see EHR")}
+            >
               <div className="chip-modality">XR</div>
               <div className="chip-info">
                 <div>PRIOR: CHEST 2V (2020)</div>
@@ -68,7 +127,13 @@ export function PacsView({ skin, data, reveal, studyOpen, setStudyOpen }: Props)
             </div>
           </aside>
           <section className="viewport-area">
-            <CTViewer imageIds={data.imageIds} manifest={data.manifest} reveal={reveal} />
+            <CTViewer
+              imageIds={data.imageIds}
+              manifest={data.manifest}
+              reveal={reveal}
+              tool={tool}
+              resetKey={resetKey}
+            />
           </section>
         </div>
       )}

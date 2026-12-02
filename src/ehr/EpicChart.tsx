@@ -3,10 +3,11 @@ import type { CaseData } from "../types";
 interface Props {
   data: CaseData;
   onOpenPacs: () => void;
+  notify: (msg: string) => void;
 }
 
 /** Epic Hyperspace/Hyperdrive-inspired chart review (generic look-alike). */
-export function EpicChart({ data, onOpenPacs }: Props) {
+export function EpicChart({ data, onOpenPacs, notify }: Props) {
   const c = data.chart;
   const m = data.manifest;
   return (
@@ -33,7 +34,13 @@ export function EpicChart({ data, onOpenPacs }: Props) {
       <div className="epic-main">
         <div className="epic-tabs">
           {["Encounters", "Notes", "Labs", "Imaging", "Cardiology", "Media", "Misc"].map((t) => (
-            <span key={t} className={`etab ${t === "Imaging" ? "active" : ""}`}>{t}</span>
+            <span
+              key={t}
+              className={`etab ${t === "Imaging" ? "active" : ""}`}
+              onClick={() => t !== "Imaging" && notify(`${t}: static in this build`)}
+            >
+              {t}
+            </span>
           ))}
         </div>
 

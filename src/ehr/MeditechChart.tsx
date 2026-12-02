@@ -3,17 +3,23 @@ import type { CaseData } from "../types";
 interface Props {
   data: CaseData;
   onOpenPacs: () => void;
+  notify: (msg: string) => void;
 }
 
 /** MEDITECH Expanse-inspired web chart (generic look-alike). */
-export function MeditechChart({ data, onOpenPacs }: Props) {
+export function MeditechChart({ data, onOpenPacs, notify }: Props) {
   const c = data.chart;
   const m = data.manifest;
   return (
     <div className="ehr skin-meditech">
       <div className="mt-topbar">
         <span className="mt-logo">Expanse-style (demo)</span>
-        <input className="mt-search" placeholder="Search chart…" readOnly />
+        <input
+          className="mt-search"
+          placeholder="Search chart…"
+          readOnly
+          onClick={() => notify("Chart search: static in this build")}
+        />
         <span className="mt-user">rad_reviewer_03</span>
       </div>
 

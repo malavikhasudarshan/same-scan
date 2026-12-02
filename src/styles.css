@@ -44,6 +44,12 @@ pre { white-space: pre-wrap; margin: 0; font-family: inherit; }
 .disclaimer {
   padding: 5px 14px; font-size: 10.5px; color: #6c7488; background: #0b0d12; border-top: 1px solid #262b36;
 }
+.toast {
+  position: fixed; bottom: 46px; left: 50%; transform: translateX(-50%);
+  background: rgba(20, 24, 34, 0.95); color: #dfe4ee; border: 1px solid #4a5366;
+  border-radius: 6px; padding: 7px 16px; font-size: 12.5px; z-index: 60;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.5);
+}
 
 /* ================= inventory drawer ================= */
 .drawer-scrim { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 40; }
@@ -105,6 +111,7 @@ pre { white-space: pre-wrap; margin: 0; font-family: inherit; }
 .skin-sectra .pacs-toolbar { background: #3a3d40; border-bottom: 1px solid #1b1c1e; }
 .skin-sectra .tool { background: #4a4e52; color: #e6e8ea; border: 1px solid #2c2e30; }
 .skin-sectra .tool:hover { background: #5a5f64; }
+.skin-sectra .tool.on { background: #6b5a2a; border-color: #e2a33d; color: #ffe3a3; }
 .skin-sectra .worklist th { background: #3a3d40; border-bottom: 2px solid #e2a33d; }
 .skin-sectra .worklist td { border-bottom: 1px solid #333639; }
 .skin-sectra .worklist tbody tr:hover { background: #35393c; }
@@ -121,6 +128,7 @@ pre { white-space: pre-wrap; margin: 0; font-family: inherit; }
 .skin-vue .pacs-toolbar { background: #122036; border-bottom: 1px solid #1c2c4a; }
 .skin-vue .tool { background: #1b3050; color: #cfe2fa; border: 1px solid #2a4471; border-radius: 12px; }
 .skin-vue .tool:hover { background: #254067; }
+.skin-vue .tool.on { background: #2f8fdd; border-color: #6db7f0; color: #fff; }
 .skin-vue .worklist th { background: #122036; border-bottom: 2px solid #2f8fdd; }
 .skin-vue .worklist td { border-bottom: 1px solid #16243d; }
 .skin-vue .worklist tbody tr:hover { background: #16263f; }
@@ -137,6 +145,7 @@ pre { white-space: pre-wrap; margin: 0; font-family: inherit; }
 .skin-visage .pacs-toolbar { background: #161719; border-bottom: 1px solid #222326; justify-content: center; }
 .skin-visage .tool { background: transparent; color: #aeb4bb; border: 0; border-bottom: 2px solid transparent; border-radius: 0; }
 .skin-visage .tool:hover { color: #fff; border-bottom-color: #35c0d8; }
+.skin-visage .tool.on { color: #7fe3f2; border-bottom-color: #35c0d8; }
 .skin-visage .worklist th { background: #161719; border-bottom: 1px solid #35c0d8; }
 .skin-visage .worklist td { border-bottom: 1px solid #1d1e21; }
 .skin-visage .worklist tbody tr:hover { background: #1a1c1f; }
@@ -201,7 +210,7 @@ pre { white-space: pre-wrap; margin: 0; font-family: inherit; }
 .epic-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .epic-tabs { display: flex; gap: 2px; background: #c9d4e0; padding: 6px 10px 0; }
 .etab {
-  padding: 6px 16px; background: #dde5ee; border-radius: 6px 6px 0 0; color: #41506b; font-size: 12.5px;
+  padding: 6px 16px; background: #dde5ee; border-radius: 6px 6px 0 0; color: #41506b; font-size: 12.5px; cursor: pointer;
 }
 .etab.active { background: #fff; font-weight: 700; color: #a02537; border-top: 3px solid #a02537; }
 .epic-content { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; padding: 12px; background: #fff; flex: 1; }
@@ -225,6 +234,7 @@ pre { white-space: pre-wrap; margin: 0; font-family: inherit; }
 .skin-cerner { background: #d6d3ce; color: #1c1c1c; display: flex; flex-direction: column; }
 .pc-titlebar { background: linear-gradient(#3a6ea5, #27517e); color: #fff; padding: 5px 10px; font-size: 12px; }
 .pc-menubar { background: #ece9d8; padding: 3px 8px; display: flex; gap: 14px; font-size: 12px; border-bottom: 1px solid #b8b4a9; }
+.pc-menubar span { cursor: pointer; }
 .pc-banner { background: #e9e7df; color: #1c1c1c; padding: 7px 12px; border-bottom: 1px solid #b8b4a9; }
 .pc-banner-name { font-weight: 700; font-size: 14px; }
 .pc-banner-grid { display: flex; gap: 18px; font-size: 11.5px; margin-top: 3px; flex-wrap: wrap; }
