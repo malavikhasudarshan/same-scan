@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CaseData, EhrSkin, PacsSkin } from "./types";
 import { loadCase } from "./data";
 import { DemoBar } from "./components/DemoBar";
@@ -17,6 +17,14 @@ export default function App() {
   const [reveal, setReveal] = useState(false);
   const [invOpen, setInvOpen] = useState(false);
   const [studyOpen, setStudyOpen] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const toastTimer = useRef<number | undefined>(undefined);
+
+  const notify = (msg: string) => {
+    setToast(msg);
+    window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(null), 1600);
+  };
 
   useEffect(() => {
     loadCase().then(setData).catch((e) => setError(String(e)));
@@ -57,11 +65,11 @@ export default function App() {
       <main className="stage">
         {view === "ehr" ? (
           ehrSkin === "epic" ? (
-            <EpicChart data={data} onOpenPacs={openInPacs} />
+            <EpicChart data={data} onOpenPacs={openInPacs} notify={notify} />
           ) : ehrSkin === "cerner" ? (
-            <CernerChart data={data} onOpenPacs={openInPacs} />
+            <CernerChart data={data} onOpenPacs={openInPacs} notify={notify} />
           ) : (
-            <MeditechChart data={data} onOpenPacs={openInPacs} />
+            <MeditechChart data={data} onOpenPacs={openInPacs} notify={notify} />
           )
         ) : (
           <PacsView
@@ -70,9 +78,11 @@ export default function App() {
             reveal={reveal}
             studyOpen={studyOpen}
             setStudyOpen={setStudyOpen}
+            notify={notify}
           />
         )}
       </main>
+      {toast && <div className="toast">{toast}</div>}
       <InventoryDrawer open={invOpen} onClose={() => setInvOpen(false)} inventory={data.inventory} manifest={data.manifest} />
       <footer className="disclaimer">
         All patients and clinical data are synthetic or de-identified public research data. Interface skins
