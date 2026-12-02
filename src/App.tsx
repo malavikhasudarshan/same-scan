@@ -35,7 +35,8 @@ export default function App() {
     return (
       <div className="boot">
         <p>Failed to load case package: {error}</p>
-        <p>Run <code>npm run fetch-case</code> (or <code>npm run generate-case</code>) first.</p>
+        <p>Reload to retry. If the problem persists, the published case package needs to be checked.</p>
+        <button onClick={() => window.location.reload()}>Reload case</button>
       </div>
     );
   if (!data) return <div className="boot">Loading case package…</div>;

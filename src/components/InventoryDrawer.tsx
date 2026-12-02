@@ -1,5 +1,5 @@
 import type { Inventory, Manifest } from "../types";
-import { BASE } from "../data";
+import { caseArtifactUrl } from "../data";
 
 interface Props {
   open: boolean;
@@ -63,11 +63,11 @@ export function InventoryDrawer({ open, onClose, inventory, manifest }: Props) {
 
         <h3>Raw artifacts</h3>
         <ul className="artifacts">
-          <li><a href={`${BASE}case/manifest.json`} target="_blank">manifest.json</a> (UIDs, geometry, file list)</li>
-          <li><a href={`${BASE}case/fhir.json`} target="_blank">fhir.json</a> (FHIR R4 bundle, chart context)</li>
-          <li><a href={`${BASE}case/order.hl7`} target="_blank">order.hl7</a> (HL7 v2 ORM^O01)</li>
-          <li><a href={`${BASE}case/audit-log.txt`} target="_blank">audit-log.txt</a> (fictional receipt and access log example)</li>
-          <li><a href={`${BASE}case/inventory.json`} target="_blank">inventory.json</a> (this inventory, machine-readable)</li>
+          <li><a href={caseArtifactUrl("manifest.json")} target="_blank">manifest.json</a> (UIDs, geometry, file list)</li>
+          <li><a href={caseArtifactUrl("fhir.json")} target="_blank">fhir.json</a> (FHIR R4 bundle, chart context)</li>
+          <li><a href={caseArtifactUrl("order.hl7")} target="_blank">order.hl7</a> (HL7 v2 ORM^O01)</li>
+          <li><a href={caseArtifactUrl("audit-log.txt")} target="_blank">audit-log.txt</a> (fictional receipt and access log example)</li>
+          <li><a href={caseArtifactUrl("inventory.json")} target="_blank">inventory.json</a> (this inventory, machine-readable)</li>
         </ul>
 
         <p className="muted small">

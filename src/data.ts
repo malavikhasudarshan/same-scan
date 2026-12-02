@@ -2,6 +2,7 @@ import type { CaseData, Chart, Inventory, Manifest, SourceMode, WorklistRow } fr
 
 /** Deployment base path ("/" locally and on Netlify, "/same-scan/" on GitHub Pages). */
 export const BASE = import.meta.env.BASE_URL;
+export const caseArtifactUrl = (name: string) => `${BASE}case/${name}?v=${__CASE_VERSION__}`;
 
 /* ------------------------------------------------------------------ */
 /* FHIR helpers                                                        */
@@ -110,7 +111,7 @@ export async function buildImageIds(manifest: Manifest, mode: SourceMode): Promi
   return manifest.files
     .slice()
     .sort((a, b) => a.instanceNumber - b.instanceNumber)
-    .map((f) => `wadouri:${BASE}case/dicom/${f.name}`);
+    .map((f) => `wadouri:${BASE}case/dicom/${f.name}?v=${f.sha256}`);
 }
 
 /** Live worklist: real studies on the shared archive, with our injected case among them. */
@@ -148,11 +149,25 @@ export async function buildWorklist(manifest: Manifest, mode: SourceMode): Promi
 /* Top-level case loader                                               */
 /* ------------------------------------------------------------------ */
 export async function loadCase(): Promise<CaseData> {
+  const artifact = async (name: string) => {
+    const response = await fetch(caseArtifactUrl(name));
+    if (!response.ok) throw new Error(`Could not load ${name}: HTTP ${response.status}`);
+    return response.json();
+  };
   const [manifest, inventory, fhir] = (await Promise.all([
-    fetch(`${BASE}case/manifest.json`).then((r) => r.json()),
-    fetch(`${BASE}case/inventory.json`).then((r) => r.json()),
-    fetch(`${BASE}case/fhir.json`).then((r) => r.json()),
+    artifact("manifest.json"),
+    artifact("inventory.json"),
+    artifact("fhir.json"),
   ])) as [Manifest, Inventory, any];
+  if (manifest.files.some(f => !/^[a-f0-9]{64}$/.test(f.sha256))) {
+    throw new Error("The image manifest contains an invalid SHA-256 hash.");
+  }
+  const hashBytes = Uint8Array.from(manifest.files.map(f => f.sha256).join("").match(/../g) ?? [], h => parseInt(h, 16));
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", hashBytes));
+  const seriesHash = Array.from(digest, b => b.toString(16).padStart(2, "0")).join("");
+  if (seriesHash !== inventory.packageHash) {
+    throw new Error("The inventory and image manifest do not match. Reload to retrieve a consistent packet.");
+  }
 
   const mode = await detectSource(manifest);
   const [imageIds, worklist] = await Promise.all([buildImageIds(manifest, mode), buildWorklist(manifest, mode)]);
