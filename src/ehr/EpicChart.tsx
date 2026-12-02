@@ -1,4 +1,6 @@
+import { useState } from "react";
 import type { CaseData } from "../types";
+import { ChartSection } from "./ChartSection";
 
 interface Props {
   data: CaseData;
@@ -7,9 +9,10 @@ interface Props {
 }
 
 /** Epic Hyperspace/Hyperdrive-inspired chart review (generic look-alike). */
-export function EpicChart({ data, onOpenPacs, notify }: Props) {
+export function EpicChart({ data, onOpenPacs }: Props) {
   const c = data.chart;
   const m = data.manifest;
+  const [tab, setTab] = useState("Imaging");
   return (
     <div className="ehr skin-epic">
       {/* storyboard */}
@@ -26,25 +29,25 @@ export function EpicChart({ data, onOpenPacs, notify }: Props) {
         </div>
         <div className="sb-section">
           <h4>Care Team</h4>
-          <div className="sb-line">P. Nguyen, MD — Pulm</div>
+          <div className="sb-line">P. Nguyen, MD · Pulm</div>
           <div className="sb-line">PCP: L. Whitfield, MD</div>
         </div>
       </aside>
 
       <div className="epic-main">
         <div className="epic-tabs">
-          {["Encounters", "Notes", "Labs", "Imaging", "Cardiology", "Media", "Misc"].map((t) => (
-            <span
+          {["Encounters", "Notes", "Labs", "Imaging", "Orders", "Medications", "Cardiology", "Media"].map((t) => (
+            <button
               key={t}
-              className={`etab ${t === "Imaging" ? "active" : ""}`}
-              onClick={() => t !== "Imaging" && notify(`${t}: static in this build`)}
+              className={`etab ${t === tab ? "active" : ""}`}
+              onClick={() => setTab(t)}
             >
               {t}
-            </span>
+            </button>
           ))}
         </div>
 
-        <div className="epic-content">
+        {tab !== "Imaging" ? <ChartSection title={tab} data={data} /> : <div className="epic-content">
           <section className="panel">
             <h3>Imaging</h3>
             <table className="grid">
@@ -98,7 +101,7 @@ export function EpicChart({ data, onOpenPacs, notify }: Props) {
             <h4 className="labs-h">Active medications</h4>
             <ul className="med-list">{c.meds.map((mm) => <li key={mm}>{mm}</li>)}</ul>
           </section>
-        </div>
+        </div>}
       </div>
     </div>
   );

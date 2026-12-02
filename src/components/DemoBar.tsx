@@ -52,7 +52,7 @@ export function DemoBar({ view, setView, ehrSkin, setEhrSkin, pacsSkin, setPacsS
         <button className="inv-btn" onClick={onInventory}>Case inventory</button>
 
         <span className={`source ${mode}`}>
-          {mode === "siim" ? "LIVE: SIIM DICOMweb + FHIR" : "LOCAL: bundled package"}
+          {mode === "siim" ? "SIIM imaging · bundled chart" : "LOCAL: bundled package"}
         </span>
       </div>
     </header>

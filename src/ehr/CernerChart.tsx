@@ -1,4 +1,6 @@
+import { useState } from "react";
 import type { CaseData } from "../types";
+import { ChartSection } from "./ChartSection";
 
 interface Props {
   data: CaseData;
@@ -7,9 +9,10 @@ interface Props {
 }
 
 /** Oracle Health (Cerner) PowerChart-inspired view (generic look-alike). */
-export function CernerChart({ data, onOpenPacs, notify }: Props) {
+export function CernerChart({ data, onOpenPacs }: Props) {
   const c = data.chart;
   const m = data.manifest;
+  const [tab, setTab] = useState("Results Review");
   return (
     <div className="ehr skin-cerner">
       <div className="pc-titlebar">
@@ -17,7 +20,7 @@ export function CernerChart({ data, onOpenPacs, notify }: Props) {
       </div>
       <div className="pc-menubar">
         {["Task", "Edit", "View", "Patient", "Chart", "Links", "Notifications", "Navigation", "Help"].map((mi) => (
-          <span key={mi} onClick={() => notify(`${mi} menu: static in this build`)}>{mi}</span>
+          <span key={mi}>{mi}</span>
         ))}
       </div>
       <div className="pc-banner">
@@ -35,18 +38,19 @@ export function CernerChart({ data, onOpenPacs, notify }: Props) {
       <div className="pc-body">
         <nav className="pc-menu">
           <div className="pc-menu-title">Menu</div>
-          {["Results Review", "Documentation", "Orders", "Medication List", "Problem List", "Allergies", "Histories", "MAR Summary", "Form Browser"].map((item, i) => (
-            <div
+          {["Results Review", "Documentation", "Orders", "Medication List", "Problem List", "Allergies", "Histories", "MAR Summary", "Form Browser"].map((item) => (
+            <button
               key={item}
-              className={`pc-item ${i === 0 ? "active" : ""}`}
-              onClick={() => i !== 0 && notify(`${item}: static in this build`)}
+              className={`pc-item ${item === tab ? "active" : ""}`}
+              onClick={() => setTab(item)}
             >
               {item}
-            </div>
+            </button>
           ))}
         </nav>
 
         <div className="pc-content">
+          {tab !== "Results Review" ? <ChartSection title={tab} data={data} /> : <>
           <div className="pc-section">
             <div className="pc-section-head">Results Review - Radiology</div>
             <table className="pc-table">
@@ -98,6 +102,7 @@ export function CernerChart({ data, onOpenPacs, notify }: Props) {
               <ul className="pc-meds">{c.conditions.map((p) => <li key={p.code}>{p.text} ({p.code})</li>)}</ul>
             </div>
           </div>
+          </>}
         </div>
       </div>
     </div>

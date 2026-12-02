@@ -40,7 +40,9 @@ export const sha256 = (buf) => createHash("sha256").update(Buffer.from(buf)).dig
  * }
  */
 export function writePackage(out, p) {
-  const fhir = buildFhir(p);
+  const desc = p.studyDescription ?? STUDY.description;
+  const cpt = p.contrast === false ? "71250" : "71260";
+  const fhir = buildFhir(p, desc, cpt);
   writeFileSync(join(out, "fhir.json"), JSON.stringify(fhir, null, 2));
 
   const hl7 = [
@@ -48,12 +50,12 @@ export function writePackage(out, p) {
     `PID|1||${PATIENT.id}^^^GENHOSP^MR||${PATIENT.name}||${PATIENT.birthDate}|${PATIENT.sex}`,
     `PV1|1|O|PULM CLINIC^^01`,
     `ORC|NW|ORD-553201|${STUDY.accession}||SC||^^^20211012143200`,
-    `OBR|1|ORD-553201|${STUDY.accession}|71260^CT CHEST W CONTRAST^C4|||20211012143200|||||||||${STUDY.referring}||||||||CT|||^^^20211012^^R||||Persistent cough x6 weeks; 30 pack-year former smoker`,
+    `OBR|1|ORD-553201|${STUDY.accession}|${cpt}^${desc}^C4|||20211012143200|||||||||${STUDY.referring}||||||||CT|||^^^20211012^^R||||Persistent cough x6 weeks; 30 pack-year former smoker`,
   ].join("\r\n");
   writeFileSync(join(out, "order.hl7"), hl7);
 
   const audit = [
-    "# PACS/RIS access log excerpt (synthetic). Establishes what was available at time of read.",
+    "# FICTIONAL PACS/RIS log for demonstration. Does not establish original availability.",
     "2021-10-12 14:33:51  PACS   RECEIVE  CT  acc=RAD-21-088431  images=" + p.geometry.instanceCount + "/" + p.geometry.instanceCount + "  src=CT-SCANNER-03",
     "2021-10-12 14:34:02  RIS    STATUS   acc=RAD-21-088431  -> COMPLETED/UNREAD",
     "2021-10-12 14:34:02  PACS   PREFETCH priors: XR CHEST 2V 2020-03-18 (acc=RAD-20-031222)  OK",
@@ -70,19 +72,17 @@ export function writePackage(out, p) {
     case: "SS-R-0147",
     title: "Replicated read package: CT chest, 2021-10-12",
     generatedAt: now,
-    attestation:
-      "Each item lists source system, retrieval standard, timestamp, and SHA-256. " +
-      "Items that could not be recovered are disclosed. The reviewer package hash below must match the archive copy.",
+    attestation: "Demonstration only. Public research CT plus fictional clinical context and logs. No source-system availability, panel delivery, or reader consent has been verified. Hash covers ordered DICOM file hashes, not the complete packet.",
     packageHash: seriesHash,
     items: [
-      { id: "dicom-series", label: `CT chest series (${p.geometry.instanceCount} instances, ${p.geometry.sliceThicknessMm} mm axial)`, source: "PACS via DICOMweb WADO-RS", standard: "DICOM PS3.18", retrievedAt: now, sha256: seriesHash, status: "verified" },
-      { id: "order", label: "Imaging order ORM^O01 (reason for exam)", source: "RIS interface archive", standard: "HL7 v2.5.1", retrievedAt: now, sha256: sha256(Buffer.from(hl7)), status: "verified" },
-      { id: "prior-cxr", label: "Prior report: XR CHEST 2V (2020-03-18)", source: "EHR via FHIR R4 DiagnosticReport", standard: "FHIR R4", retrievedAt: now, sha256: sha256(Buffer.from(JSON.stringify(fhir.entry.find((e) => e.resource.id === "prior-cxr-2020")))), status: "verified" },
-      { id: "chart", label: "Chart context at T0 (problems, meds, labs, allergy)", source: "EHR via FHIR R4", standard: "FHIR R4", retrievedAt: now, sha256: sha256(Buffer.from(JSON.stringify(fhir))), status: "verified" },
-      { id: "audit", label: "PACS/RIS receipt + access log (availability at T0)", source: "PACS audit trail", standard: "ATNA/syslog export", retrievedAt: now, sha256: sha256(Buffer.from(audit)), status: "verified" },
+      { id: "dicom-series", label: `CT chest series (${p.geometry.instanceCount} instances, ${p.geometry.sliceThicknessMm} mm axial)`, source: "TCIA NBIA API; relabeled local files", standard: "DICOM", retrievedAt: now, sha256: seriesHash, status: "verified" },
+      { id: "order", label: "Fictional imaging order ORM^O01", source: "Generated demo context", standard: "HL7 v2.5.1", retrievedAt: now, sha256: sha256(Buffer.from(hl7)), status: "verified" },
+      { id: "prior-cxr", label: "Fictional prior report: XR CHEST 2V (2020-03-18)", source: "Generated FHIR R4 DiagnosticReport", standard: "FHIR R4", retrievedAt: now, sha256: sha256(Buffer.from(JSON.stringify(fhir.entry.find((e) => e.resource.id === "prior-cxr-2020")))), status: "verified" },
+      { id: "chart", label: "Fictional chart (problems, meds, labs, allergy)", source: "Generated FHIR R4", standard: "FHIR R4", retrievedAt: now, sha256: sha256(Buffer.from(JSON.stringify(fhir))), status: "verified" },
+      { id: "audit", label: "Fictional receipt and access log", source: "Generated example, not a system export", standard: "ATNA/syslog export", retrievedAt: now, sha256: sha256(Buffer.from(audit)), status: "verified" },
       ...(p.extraInventoryItems ?? []),
-      { id: "gsps", label: "Saved presentation state / hanging protocol", source: "PACS", standard: "DICOM GSPS", retrievedAt: null, sha256: null, status: "partial", note: "Reader's workstation preset was not archived; default lung/mediastinal presets substituted and disclosed." },
-      { id: "outside-prior", label: "Outside CT chest (2019, CD import)", source: "n/a", standard: "n/a", retrievedAt: null, sha256: null, status: "missing", note: "Referenced in the 2021 clinical note; never ingested into PACS. Absence disclosed to all parties; also absent for replicated readers." },
+      { id: "gsps", label: "Original presentation state / hanging protocol", source: "Not available in demo", standard: "DICOM GSPS", retrievedAt: null, sha256: null, status: "partial", note: "Original display settings are unknown. Demo uses conventional lung/mediastinal window presets." },
+      { id: "outside-prior", label: "Prior imaging pixels", source: "Not bundled", standard: "n/a", retrievedAt: null, sha256: null, status: "missing", note: "Only a fictional prior chest radiograph report is included. No prior image pixels are available." },
     ],
   };
   writeFileSync(join(out, "inventory.json"), JSON.stringify(inventory, null, 2));
@@ -95,8 +95,8 @@ export function writePackage(out, p) {
       StudyInstanceUID: p.StudyInstanceUID,
       SeriesInstanceUID: p.SeriesInstanceUID,
       StudyDate: STUDY.date, StudyTime: STUDY.time, dateIso: STUDY.dateIso,
-      AccessionNumber: STUDY.accession, StudyDescription: STUDY.description,
-      SeriesDescription: STUDY.seriesDescription, Modality: "CT",
+      AccessionNumber: STUDY.accession, StudyDescription: desc,
+      SeriesDescription: p.seriesDescription ?? STUDY.seriesDescription, Modality: "CT",
       instanceCount: p.geometry.instanceCount, rows: p.geometry.rows, cols: p.geometry.cols,
       sliceThicknessMm: p.geometry.sliceThicknessMm, pixelSpacingMm: p.geometry.pixelSpacingMm,
       kvp: p.geometry.kvp, convolutionKernel: p.geometry.convolutionKernel,
@@ -115,14 +115,16 @@ export function writePackage(out, p) {
         "PULMONOLOGY CLINIC NOTE 2021-10-05\n" +
         "62M, former smoker (30 pack-years, quit 2015), presents with persistent dry cough x6 weeks. " +
         "No fever, hemoptysis, or weight loss. Mild COPD on albuterol PRN. Exam: scattered end-expiratory " +
-        "wheeze, otherwise clear. Renal function adequate for contrast (Cr 0.98). Plan: CT chest with " +
-        "contrast; return visit after imaging.\n- P. Nguyen, MD",
+        "wheeze, otherwise clear. " +
+        (p.contrast === false
+          ? "Plan: CT chest without contrast; return visit after imaging.\n- P. Nguyen, MD"
+          : "Renal function adequate for contrast (Cr 0.98). Plan: CT chest with contrast; return visit after imaging.\n- P. Nguyen, MD"),
     },
     files: p.files,
     worklist: [
       { patient: "MORALES, RITA", mrn: "MRN-102938", accession: "RAD-21-088422", exam: "CT ABDOMEN PELVIS W", datetime: "2021-10-12 13:58", priors: 2, status: "Unread" },
       { patient: "KOWALSKI, STAN", mrn: "MRN-558201", accession: "RAD-21-088427", exam: "XR CHEST 2V", datetime: "2021-10-12 14:10", priors: 1, status: "Unread" },
-      { patient: PATIENT.display, mrn: PATIENT.id, accession: STUDY.accession, exam: STUDY.description, datetime: "2021-10-12 14:32", priors: 1, status: "Unread", index: true },
+      { patient: PATIENT.display, mrn: PATIENT.id, accession: STUDY.accession, exam: desc, datetime: "2021-10-12 14:32", priors: 1, status: "Unread", index: true },
       { patient: "THIBODEAUX, ANNE", mrn: "MRN-773320", accession: "RAD-21-088435", exam: "MR BRAIN WO+W", datetime: "2021-10-12 14:41", priors: 0, status: "Unread" },
       { patient: "OYELARAN, FEMI", mrn: "MRN-469115", accession: "RAD-21-088438", exam: "CT HEAD WO", datetime: "2021-10-12 14:49", priors: 3, status: "Unread" },
       { patient: "BRENNAN, MARGARET", mrn: "MRN-220574", accession: "RAD-21-088441", exam: "US ABDOMEN COMPLETE", datetime: "2021-10-12 15:02", priors: 0, status: "Unread" },
@@ -132,7 +134,7 @@ export function writePackage(out, p) {
   return { manifest, inventory };
 }
 
-function buildFhir(p) {
+function buildFhir(p, desc, cpt) {
   const PT_ID = "blinded-case-r0147";
   return {
     resourceType: "Bundle",
@@ -198,7 +200,7 @@ function buildFhir(p) {
       {
         resource: {
           resourceType: "ServiceRequest", id: "order-ct-chest", status: "completed", intent: "order",
-          code: { coding: [{ system: "http://www.ama-assn.org/go/cpt", code: "71260", display: "CT CHEST W CONTRAST" }], text: STUDY.description },
+          code: { coding: [{ system: "http://www.ama-assn.org/go/cpt", code: cpt, display: desc }], text: desc },
           subject: { reference: `Patient/${PT_ID}` },
           authoredOn: "2021-10-05T12:30:45Z",
           requester: { display: "Peter Nguyen, MD (Pulmonology)" },
@@ -229,12 +231,12 @@ function buildFhir(p) {
             { system: "urn:ehr:accession", value: STUDY.accession },
           ],
           modality: [{ system: "http://dicom.nema.org/resources/ontology/DCM", code: "CT" }],
-          description: STUDY.description,
+          description: desc,
           numberOfSeries: 1, numberOfInstances: p.geometry.instanceCount,
           series: [{
             uid: p.SeriesInstanceUID, number: 2,
             modality: { system: "http://dicom.nema.org/resources/ontology/DCM", code: "CT" },
-            description: STUDY.seriesDescription, numberOfInstances: p.geometry.instanceCount,
+            description: p.seriesDescription ?? STUDY.seriesDescription, numberOfInstances: p.geometry.instanceCount,
             bodySite: { display: "Chest" },
           }],
         },

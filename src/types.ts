@@ -46,6 +46,9 @@ export interface Manifest {
     sliceStart: number;
     sliceEnd: number;
     radiusPx: number;
+    eqDiamMm?: number;
+    side?: string;
+    region?: string;
     description: string;
   };
   readingContext: { reason: string; note: string };

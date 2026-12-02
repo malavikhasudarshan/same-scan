@@ -88,6 +88,7 @@ async function qido(path: string): Promise<any[] | null> {
 
 /** Live mode only when our injected study actually exists on the SIIM archive. */
 export async function detectSource(manifest: Manifest): Promise<SourceMode> {
+  if (!import.meta.env.DEV) return "local";
   const res = await qido(`studies?StudyInstanceUID=${manifest.study.StudyInstanceUID}`);
   return res && res.length > 0 ? "siim" : "local";
 }

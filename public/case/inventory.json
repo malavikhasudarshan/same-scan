@@ -1,61 +1,61 @@
 {
   "case": "SS-R-0147",
   "title": "Replicated read package: CT chest, 2021-10-12",
-  "generatedAt": "2026-12-02T13:50:21.487Z",
-  "attestation": "Each item lists source system, retrieval standard, timestamp, and SHA-256. Items that could not be recovered are disclosed. The reviewer package hash below must match the archive copy.",
-  "packageHash": "fd94d1dee0a2ad5d9e69af255119b1b394a807950202a55d881de476a9e43d48",
+  "generatedAt": "2026-12-02T14:29:51.350Z",
+  "attestation": "Demonstration only. Public research CT plus fictional clinical context and logs. No source-system availability, panel delivery, or reader consent has been verified. Hash covers ordered DICOM file hashes, not the complete packet.",
+  "packageHash": "b6bbedeea5befa602144db2b6111c97bc717135f4593abdb9ef2a99f60535786",
   "items": [
     {
       "id": "dicom-series",
-      "label": "CT chest series (133 instances, 2.5 mm axial)",
-      "source": "PACS via DICOMweb WADO-RS",
-      "standard": "DICOM PS3.18",
-      "retrievedAt": "2026-12-02T13:50:21.487Z",
-      "sha256": "fd94d1dee0a2ad5d9e69af255119b1b394a807950202a55d881de476a9e43d48",
+      "label": "CT chest series (104 instances, 3 mm axial)",
+      "source": "TCIA NBIA API; relabeled local files",
+      "standard": "DICOM",
+      "retrievedAt": "2026-12-02T14:29:51.350Z",
+      "sha256": "b6bbedeea5befa602144db2b6111c97bc717135f4593abdb9ef2a99f60535786",
       "status": "verified"
     },
     {
       "id": "order",
-      "label": "Imaging order ORM^O01 (reason for exam)",
-      "source": "RIS interface archive",
+      "label": "Fictional imaging order ORM^O01",
+      "source": "Generated demo context",
       "standard": "HL7 v2.5.1",
-      "retrievedAt": "2026-12-02T13:50:21.487Z",
+      "retrievedAt": "2026-12-02T14:29:51.350Z",
       "sha256": "46dec1faf72bbe62ec195728b830c804e377ddd584e8a69599d421b6857365b8",
       "status": "verified"
     },
     {
       "id": "prior-cxr",
-      "label": "Prior report: XR CHEST 2V (2020-03-18)",
-      "source": "EHR via FHIR R4 DiagnosticReport",
+      "label": "Fictional prior report: XR CHEST 2V (2020-03-18)",
+      "source": "Generated FHIR R4 DiagnosticReport",
       "standard": "FHIR R4",
-      "retrievedAt": "2026-12-02T13:50:21.487Z",
+      "retrievedAt": "2026-12-02T14:29:51.350Z",
       "sha256": "fa166a0cefd1c23a920e498fedcce3337453f0a9f2ae9b7fbceb9d631c3aedd9",
       "status": "verified"
     },
     {
       "id": "chart",
-      "label": "Chart context at T0 (problems, meds, labs, allergy)",
-      "source": "EHR via FHIR R4",
+      "label": "Fictional chart (problems, meds, labs, allergy)",
+      "source": "Generated FHIR R4",
       "standard": "FHIR R4",
-      "retrievedAt": "2026-12-02T13:50:21.487Z",
-      "sha256": "5e22570128b0c612beb0bdd47335002c9fc7b4043671cd8fb871edc5b27b3a14",
+      "retrievedAt": "2026-12-02T14:29:51.350Z",
+      "sha256": "9028da8ae3490c6e4c8f7cc71b56c781d27215e1f1870fbdb9d1b349c77ea42c",
       "status": "verified"
     },
     {
       "id": "audit",
-      "label": "PACS/RIS receipt + access log (availability at T0)",
-      "source": "PACS audit trail",
+      "label": "Fictional receipt and access log",
+      "source": "Generated example, not a system export",
       "standard": "ATNA/syslog export",
-      "retrievedAt": "2026-12-02T13:50:21.487Z",
-      "sha256": "598c827ced302d39c6f575b73736932bf61b8c3635b20a5df0c7857bc6d4b1f2",
+      "retrievedAt": "2026-12-02T14:29:51.350Z",
+      "sha256": "2c6ee35b884455f12f7eca955712a34f948c1dfb0fecb7451ac7098227e82360",
       "status": "verified"
     },
     {
       "id": "source-imaging",
-      "label": "Source imaging provenance: LIDC-IDRI-0001 re-identified under pseudonym",
-      "source": "TCIA (orig study 246975630178…, orig series 059720603192…)",
+      "label": "Source imaging: LIDC-IDRI-0949, relabeled with fictional identity and dates",
+      "source": "TCIA (orig study 901886052675…, orig series 160275613434…)",
       "standard": "CC BY 3.0 · DOI 10.7937/K9/TCIA.2015.LO9QL9SX",
-      "retrievedAt": "2026-12-02T13:50:21.482Z",
+      "retrievedAt": "2026-12-02T14:29:51.348Z",
       "sha256": null,
       "status": "verified"
     },
@@ -64,29 +64,29 @@
       "label": "Finding ground truth: expert nodule segmentation",
       "source": "TCIA QIICR annotation (DICOM SEG)",
       "standard": "DICOM SEG · DOI 10.7937/TCIA.2018.h7umfurq",
-      "retrievedAt": "2026-12-02T13:50:21.487Z",
+      "retrievedAt": "2026-12-02T14:29:51.349Z",
       "sha256": null,
       "status": "verified"
     },
     {
       "id": "gsps",
-      "label": "Saved presentation state / hanging protocol",
-      "source": "PACS",
+      "label": "Original presentation state / hanging protocol",
+      "source": "Not available in demo",
       "standard": "DICOM GSPS",
       "retrievedAt": null,
       "sha256": null,
       "status": "partial",
-      "note": "Reader's workstation preset was not archived; default lung/mediastinal presets substituted and disclosed."
+      "note": "Original display settings are unknown. Demo uses conventional lung/mediastinal window presets."
     },
     {
       "id": "outside-prior",
-      "label": "Outside CT chest (2019, CD import)",
-      "source": "n/a",
+      "label": "Prior imaging pixels",
+      "source": "Not bundled",
       "standard": "n/a",
       "retrievedAt": null,
       "sha256": null,
       "status": "missing",
-      "note": "Referenced in the 2021 clinical note; never ingested into PACS. Absence disclosed to all parties; also absent for replicated readers."
+      "note": "Only a fictional prior chest radiograph report is included. No prior image pixels are available."
     }
   ]
 }

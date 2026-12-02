@@ -60,8 +60,8 @@ export default function App() {
         onInventory={() => setInvOpen(true)}
       />
       <div className="ribbon">
-        Reader environment reconstructed as of {data.manifest.study.dateIso} 14:32 (T0, receipt-log
-        verified). The reader sees the pseudonymous patient only.
+        Demonstration only · Public research CT with fictional clinical context · {data.manifest.study.dateIso}.
+        Original report and later outcome are withheld. Counsel controls are for presentation, not secure access control.
       </div>
       <main className="stage">
         {view === "ehr" ? (

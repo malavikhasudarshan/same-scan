@@ -9,7 +9,7 @@ interface Props {
 }
 
 const STATUS_LABEL: Record<string, string> = {
-  verified: "VERIFIED",
+  verified: "BUNDLED",
   partial: "PARTIAL",
   missing: "NOT RECOVERED",
 };
@@ -27,9 +27,9 @@ export function InventoryDrawer({ open, onClose, inventory, manifest }: Props) {
           <button onClick={onClose}>✕</button>
         </header>
 
-        <p className="attest">{inventory.attestation}</p>
+        <p className="attest">Demonstration inventory. Imaging is public research data; clinical context, receipt logs and missing-record scenarios are fictional. No original clinical-system availability or reader delivery has been verified.</p>
         <div className="hashline">
-          <span>Reviewer package hash (SHA-256)</span>
+          <span>Image-series manifest hash (SHA-256), not a digital signature</span>
           <code>{inventory.packageHash}</code>
         </div>
 
@@ -52,13 +52,13 @@ export function InventoryDrawer({ open, onClose, inventory, manifest }: Props) {
           </tbody>
         </table>
 
-        <h3>Verification checklist</h3>
+        <h3>Required for a real reconstruction (not completed here)</h3>
         <ul className="checklist">
-          <li>☑ Exported inventory hash matches package delivered to each reviewer</li>
-          <li>☑ DICOM UIDs consistent across series, FHIR ImagingStudy, and HL7 order</li>
-          <li>☑ Availability at T0 cross-checked against PACS/RIS receipt log</li>
-          <li>☑ Unrecoverable items disclosed above and absent for all readers equally</li>
-          <li>☑ Reader roster, instructions, and pay schedule archived for deposition</li>
+          <li>Verify the complete packet actually delivered to each reviewer</li>
+          <li>Validate DICOM, FHIR and order cross-references</li>
+          <li>Establish availability using authentic PACS/RIS receipt and access logs</li>
+          <li>Disclose unrecoverable material and its possible effect</li>
+          <li>Archive consented reader roster, instructions and compensation terms</li>
         </ul>
 
         <h3>Raw artifacts</h3>
@@ -66,7 +66,7 @@ export function InventoryDrawer({ open, onClose, inventory, manifest }: Props) {
           <li><a href={`${BASE}case/manifest.json`} target="_blank">manifest.json</a> (UIDs, geometry, file list)</li>
           <li><a href={`${BASE}case/fhir.json`} target="_blank">fhir.json</a> (FHIR R4 bundle, chart context)</li>
           <li><a href={`${BASE}case/order.hl7`} target="_blank">order.hl7</a> (HL7 v2 ORM^O01)</li>
-          <li><a href={`${BASE}case/audit-log.txt`} target="_blank">audit-log.txt</a> (receipt and access log excerpt)</li>
+          <li><a href={`${BASE}case/audit-log.txt`} target="_blank">audit-log.txt</a> (fictional receipt and access log example)</li>
           <li><a href={`${BASE}case/inventory.json`} target="_blank">inventory.json</a> (this inventory, machine-readable)</li>
         </ul>
 

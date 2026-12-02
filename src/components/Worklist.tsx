@@ -11,12 +11,14 @@ interface Props {
 /** Vendor-neutral worklist table; chrome/colors come from the enclosing skin class. */
 export function Worklist({ rows, reveal, onOpen, title }: Props) {
   const [blocked, setBlocked] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState<WorklistRow | null>(null);
+  const filtered = rows.filter(r => `${r.patient} ${r.mrn} ${r.accession} ${r.exam}`.toLowerCase().includes(query.toLowerCase()));
 
   const click = (r: WorklistRow) => {
     if (r.index) onOpen();
     else {
       setBlocked(r.accession);
-      setTimeout(() => setBlocked(null), 1200);
     }
   };
 
@@ -24,7 +26,9 @@ export function Worklist({ rows, reveal, onOpen, title }: Props) {
     <div className="worklist">
       <div className="wl-head">
         <span>{title ?? "Unread worklist"}</span>
-        <span className="wl-count">{rows.length} studies</span>
+        <input aria-label="Search worklist" placeholder="Search patient, exam or accession" value={query} onChange={e => setQuery(e.target.value)} />
+        <button disabled={!selected} onClick={() => selected && click(selected)}>Open selected</button>
+        <span className="wl-count">{filtered.length} studies</span>
       </div>
       <table>
         <thead>
@@ -33,11 +37,14 @@ export function Worklist({ rows, reveal, onOpen, title }: Props) {
           </tr>
         </thead>
         <tbody>
-          {rows.map((r) => (
+          {filtered.map((r) => (
             <tr
               key={r.accession}
-              className={`${r.index && reveal ? "injected" : ""} ${blocked === r.accession ? "blocked" : ""}`}
+              className={`${r.index && reveal ? "injected" : ""} ${blocked === r.accession ? "blocked" : ""} ${selected?.accession === r.accession ? "selected" : ""}`}
+              tabIndex={0}
+              onClick={() => setSelected(r)}
               onDoubleClick={() => click(r)}
+              onKeyDown={e => { if (e.key === "Enter") click(r); }}
             >
               <td>{r.patient}{r.index && reveal && <span className="inj-tag">INJECTED</span>}</td>
               <td>{r.mrn}</td>
@@ -50,7 +57,7 @@ export function Worklist({ rows, reveal, onOpen, title }: Props) {
           ))}
         </tbody>
       </table>
-      <div className="wl-foot">Double-click a study to open it. Only the replicated case opens in this build.</div>
+      <div className="wl-foot">Double-click, press Enter, or select a study and choose Open selected. Only CARTER has bundled images; other rows illustrate workflow.</div>
     </div>
   );
 }
