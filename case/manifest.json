@@ -1,0 +1,856 @@
+{
+  "generatedAt": "2026-12-02T14:25:44.302Z",
+  "dataSource": "Imaging derived from LIDC-IDRI-0949 (The Cancer Imaging Archive), CC BY 3.0, DOI 10.7937/K9/TCIA.2015.LO9QL9SX; nodule ground truth from QIICR DICOM SEG expert annotation, DOI 10.7937/TCIA.2018.h7umfurq.",
+  "patient": {
+    "display": "CARTER, JAMES R",
+    "id": "MRN-884120",
+    "birthDate": "1959-03-14",
+    "sex": "M",
+    "age": 62,
+    "pseudonym": true
+  },
+  "study": {
+    "StudyInstanceUID": "2.25.261167166279246195318634202103523024717",
+    "SeriesInstanceUID": "2.25.272564141238652172085312700211037130348",
+    "StudyDate": "20211012",
+    "StudyTime": "143207",
+    "dateIso": "2021-10-12",
+    "AccessionNumber": "RAD-21-088431",
+    "StudyDescription": "CT CHEST W CONTRAST",
+    "SeriesDescription": "CHEST AXIAL 2.5MM",
+    "Modality": "CT",
+    "instanceCount": 104,
+    "rows": 512,
+    "cols": 512,
+    "sliceThicknessMm": 3,
+    "pixelSpacingMm": 0.622,
+    "kvp": 135,
+    "convolutionKernel": "FC01",
+    "referring": "Nguyen, Peter MD",
+    "institution": "GENERAL HOSPITAL"
+  },
+  "defaultVoi": {
+    "ww": 1500,
+    "wl": -600
+  },
+  "presets": [
+    {
+      "name": "Lung",
+      "ww": 1500,
+      "wl": -600
+    },
+    {
+      "name": "Mediastinum",
+      "ww": 350,
+      "wl": 40
+    },
+    {
+      "name": "Bone",
+      "ww": 2000,
+      "wl": 400
+    }
+  ],
+  "nodule": {
+    "col": 144,
+    "row": 193,
+    "centerSlice": 42,
+    "sliceStart": 42,
+    "sliceEnd": 42,
+    "radiusPx": 5,
+    "eqDiamMm": 6,
+    "side": "right",
+    "region": "upper",
+    "description": "Target lesion (expert SEG consensus): 6 mm nodule, upper right lung"
+  },
+  "readingContext": {
+    "reason": "Persistent cough x6 weeks; 30 pack-year former smoker. Evaluate.",
+    "note": "PULMONOLOGY CLINIC NOTE 2021-10-05\n62M, former smoker (30 pack-years, quit 2015), presents with persistent dry cough x6 weeks. No fever, hemoptysis, or weight loss. Mild COPD on albuterol PRN. Exam: scattered end-expiratory wheeze, otherwise clear. Renal function adequate for contrast (Cr 0.98). Plan: CT chest with contrast; return visit after imaging.\n- P. Nguyen, MD"
+  },
+  "files": [
+    {
+      "name": "CT.0001.dcm",
+      "sopInstanceUID": "2.25.301840624904045817018975231414694748549",
+      "instanceNumber": 1,
+      "sha256": "97bec13e4d853e4cfe746979da2499d027d3552d04162a2f091505f2ad81d086",
+      "bytes": 526168
+    },
+    {
+      "name": "CT.0002.dcm",
+      "sopInstanceUID": "2.25.66518747721613134996718740504362867928",
+      "instanceNumber": 2,
+      "sha256": "7ad17aeb8170b99b3a1c7902dd80792276db558c3dafdc964876c62f28a8a1d7",
+      "bytes": 526168
+    },
+    {
+      "name": "CT.0003.dcm",
+      "sopInstanceUID": "2.25.7383381144454419583891521245737744032",
+      "instanceNumber": 3,
+      "sha256": "642f315a832115feaedf4a0fbab16dd9053498f903203945d98b95b91f4dee67",
+      "bytes": 526164
+    },
+    {
+      "name": "CT.0004.dcm",
+      "sopInstanceUID": "2.25.10079799623539619177618734561742798493",
+      "instanceNumber": 4,
+      "sha256": "6cfd37a239b3164b6fee88fea7f700f5a247efce8a7fd59ffaf09d1cedc88c08",
+      "bytes": 526168
+    },
+    {
+      "name": "CT.0005.dcm",
+      "sopInstanceUID": "2.25.230980104037215872645757796537726443646",
+      "instanceNumber": 5,
+      "sha256": "46c879d1d1feee86988e9905f0384f96077cdd50719c6c013be383e5acc591de",
+      "bytes": 526168
+    },
+    {
+      "name": "CT.0006.dcm",
+      "sopInstanceUID": "2.25.2737275211064153023143865092010243268",
+      "instanceNumber": 6,
+      "sha256": "823c9d927cf90004858440905c0399b9d2ec96720731b3eb8f21d4a0443d8f97",
+      "bytes": 526164
+    },
+    {
+      "name": "CT.0007.dcm",
+      "sopInstanceUID": "2.25.216431720937675376817183038286144079781",
+      "instanceNumber": 7,
+      "sha256": "ef549f942c6846cdf1a212c0fa0ceb0282af25848d5ad48b2d47ba13603bde75",
+      "bytes": 526168
+    },
+    {
+      "name": "CT.0008.dcm",
+      "sopInstanceUID": "2.25.202844324811240562708642844400593578106",
+      "instanceNumber": 8,
+      "sha256": "c2a0c7652721e936b31be4c158d9592f04c47cab972545a80c63daff6b81e209",
+      "bytes": 526168
+    },
+    {
+      "name": "CT.0009.dcm",
+      "sopInstanceUID": "2.25.40791190948755712822792984771675838022",
+      "instanceNumber": 9,
+      "sha256": "71020ca06b658443f012f3a3e24ccbad2f5346b381ee737386cfd5e746b5f044",
+      "bytes": 526168
+    },
+    {
+      "name": "CT.0010.dcm",
+      "sopInstanceUID": "2.25.210593868149367386098143785063034575609",
+      "instanceNumber": 10,
+      "sha256": "359c10074e266a34b59ce23a4203fa7afb9e867bc6612cefc7959926359f4bcf",
+      "bytes": 526168
+    },
+    {
+      "name": "CT.0011.dcm",
+      "sopInstanceUID": "2.25.299765055604307231858249936658552748535",
+      "instanceNumber": 11,
+      "sha256": "08f59e260e9b62c1f204ef8e94477e67c4c459757d89cd309057a2d8cfd01885",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0012.dcm",
+      "sopInstanceUID": "2.25.11143455093779021900841214221270771549",
+      "instanceNumber": 12,
+      "sha256": "3b085181919caf248aa88b1fbbe730a08adb5a88fa13f0bce9678b1b88addf53",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0013.dcm",
+      "sopInstanceUID": "2.25.256718599615717071435501768797489416888",
+      "instanceNumber": 13,
+      "sha256": "87226468a3cc651b88fe6c77d78b9d701b489b7c5f691dab58f6b8ea11a6ae3c",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0014.dcm",
+      "sopInstanceUID": "2.25.176082473050765592299752423790945497628",
+      "instanceNumber": 14,
+      "sha256": "bff63a1ba65b7d4bef2b5acabcad499ddd377e821900870d3da8f5f3ebedebc6",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0015.dcm",
+      "sopInstanceUID": "2.25.98970274229935637482574331711150243255",
+      "instanceNumber": 15,
+      "sha256": "2bb11ca2d5a71240bcabd2699299faaa72f359ab4580dd00c1b17567e204a33f",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0016.dcm",
+      "sopInstanceUID": "2.25.231574543813204327881123216269684751332",
+      "instanceNumber": 16,
+      "sha256": "4623216038c62859d8090286b007b26aea53515d72bee261110994ef1a23fe16",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0017.dcm",
+      "sopInstanceUID": "2.25.282535502835988061514060356834515659746",
+      "instanceNumber": 17,
+      "sha256": "f8386f11eee36c90434be731137a2feb9b4845889d5f64ea4d1df05d60238208",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0018.dcm",
+      "sopInstanceUID": "2.25.159999464426207010912752981388613764141",
+      "instanceNumber": 18,
+      "sha256": "793ba634713d69cf32778c167d6b204cd00c6744bd26a84d4094b73d1f959126",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0019.dcm",
+      "sopInstanceUID": "2.25.213978559049965041234253428006499994902",
+      "instanceNumber": 19,
+      "sha256": "e6a1b890e02a1bcbfa617d2bb8ae187a82122435adfdafc057a6942378a1b96c",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0020.dcm",
+      "sopInstanceUID": "2.25.266748126718830999598155262144284305567",
+      "instanceNumber": 20,
+      "sha256": "fe368da59ad44eedc1578894ae7bfd075867cd61e99c4e4f4d3219a6aa56ed31",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0021.dcm",
+      "sopInstanceUID": "2.25.59663167999888887660211262855332717266",
+      "instanceNumber": 21,
+      "sha256": "2919efe5e606393e2a57cab7a673886415a12e7dc6a036f46947e0773ea5c4b6",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0022.dcm",
+      "sopInstanceUID": "2.25.317548909159646659903911283282401576901",
+      "instanceNumber": 22,
+      "sha256": "0fe1fceca0f518a9fbaf5964da13c867758c8e41da504e596c16292fa70eecba",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0023.dcm",
+      "sopInstanceUID": "2.25.304459529354429255869940272727529211324",
+      "instanceNumber": 23,
+      "sha256": "fa616241c40a558b909dc1b2014744c94a7d2e089b0e9f0ab09f15ab887ff847",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0024.dcm",
+      "sopInstanceUID": "2.25.93868289262348543941246135517887103535",
+      "instanceNumber": 24,
+      "sha256": "c00abed020b651df50d230fa41a27762c134b997322dcc18a17910777aec65d5",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0025.dcm",
+      "sopInstanceUID": "2.25.234445497302721426439807613037926077387",
+      "instanceNumber": 25,
+      "sha256": "eba338c038c565c82f681529cd48ffe9d70c416fa11abb73811bc1972e7251f9",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0026.dcm",
+      "sopInstanceUID": "2.25.188721763849460129387852506909630971859",
+      "instanceNumber": 26,
+      "sha256": "e568bace57acd6c6cfb2911952f700f877ff0853fcd1189deeed7d0dfc32a921",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0027.dcm",
+      "sopInstanceUID": "2.25.170482645839456221729598952294918455119",
+      "instanceNumber": 27,
+      "sha256": "eca88c203669392bee96f1d3c9f4af39a4e9e7d77b9dea150fe14da5adf5a862",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0028.dcm",
+      "sopInstanceUID": "2.25.215180106499808461735259250252964754485",
+      "instanceNumber": 28,
+      "sha256": "bfaec8194522c6aacdb8796edc0d5ee722a9d10cd9f39bd966a42ae7f06792da",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0029.dcm",
+      "sopInstanceUID": "2.25.254332855305472460229218298839118533034",
+      "instanceNumber": 29,
+      "sha256": "0e56a4a45736b1ea7edcf1f229ac0b386203d86d45808ac57f4b12ba325513c8",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0030.dcm",
+      "sopInstanceUID": "2.25.254828897141684780575308925140884288700",
+      "instanceNumber": 30,
+      "sha256": "a8e65cbfd409caa7d71a5c736b4a9a4c54acdb4f2ecab44a8be28e74cb87422b",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0031.dcm",
+      "sopInstanceUID": "2.25.15267950723761241827157944910260682781",
+      "instanceNumber": 31,
+      "sha256": "b5855ee17d1848fba3879e66683472062f6d4ca97bf87b8143a292c3ecefb0de",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0032.dcm",
+      "sopInstanceUID": "2.25.15259524830867696589454457470125410876",
+      "instanceNumber": 32,
+      "sha256": "5822f53a700f96495f45ca0225162b0afdc1a54da60f11f80d005b40fbe6ef94",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0033.dcm",
+      "sopInstanceUID": "2.25.147475727594870318280349307699466524203",
+      "instanceNumber": 33,
+      "sha256": "ed2372601ba59ee99cc608b21a0e0b74096262c84f52a2f2f0613b27b2ed68e5",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0034.dcm",
+      "sopInstanceUID": "2.25.31989197437137635265578590628178780345",
+      "instanceNumber": 34,
+      "sha256": "105c86e9041368f4dc4100f701cfb98341f740602666fe6fbf1d2d8a94eb0a48",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0035.dcm",
+      "sopInstanceUID": "2.25.190149666646198252504974214510809448649",
+      "instanceNumber": 35,
+      "sha256": "4032c85f56c13d4b1aa08813cc1b86bd2f30bd4a874eca6be1da25c7f16a1316",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0036.dcm",
+      "sopInstanceUID": "2.25.33772244353049849518187592212183768093",
+      "instanceNumber": 36,
+      "sha256": "2043acdfff9e38fc72397cf1c371f64c6db141ba68486211ae8f543bef0f4dfa",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0037.dcm",
+      "sopInstanceUID": "2.25.136104170219344931273161614271632215820",
+      "instanceNumber": 37,
+      "sha256": "924ddbc08d0cd2d4383deef3165eafe0c1d928a74f7e7487af3fd5c1f2e3f354",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0038.dcm",
+      "sopInstanceUID": "2.25.298141341876229667534123521270023305747",
+      "instanceNumber": 38,
+      "sha256": "68ce7bc19a42c517e33e1137d091c1b979c560f6900ddf7785f7a191e6a162f9",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0039.dcm",
+      "sopInstanceUID": "2.25.1327571173461079839756848649351398083",
+      "instanceNumber": 39,
+      "sha256": "bc28e289f88a70d4143b2e6afafeedbf5802bda87fd54db439ff663f7f725324",
+      "bytes": 526166
+    },
+    {
+      "name": "CT.0040.dcm",
+      "sopInstanceUID": "2.25.261950162746095149078958597303627757304",
+      "instanceNumber": 40,
+      "sha256": "fe7abb1233dddf33e86ac194c95ce54fce6fcb6d5f40067321396c1f8ec20938",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0041.dcm",
+      "sopInstanceUID": "2.25.157033017350204364747585792698992411502",
+      "instanceNumber": 41,
+      "sha256": "f40ffafe740ec3f90d363fce2c35a13944beb16a48c2f13f80c82dd76a40c432",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0042.dcm",
+      "sopInstanceUID": "2.25.210168585922155574153237316399270907728",
+      "instanceNumber": 42,
+      "sha256": "2f0c6175c0b87cdec2f77d3086eb0afd87c04eb06a045f0c486dc1b38ceea457",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0043.dcm",
+      "sopInstanceUID": "2.25.237162624993000649605194778332019419674",
+      "instanceNumber": 43,
+      "sha256": "c167b2e39e26ddb004d689238fe8035f8877addaa2ef1f1b1141a73a86641a1a",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0044.dcm",
+      "sopInstanceUID": "2.25.264024493902790429288189441557796649065",
+      "instanceNumber": 44,
+      "sha256": "b8f7ed71ce2f0bc98363a504276c59e60ab3cc5a751a7433da48cca1ee34df90",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0045.dcm",
+      "sopInstanceUID": "2.25.237140020349255089217534077937454920283",
+      "instanceNumber": 45,
+      "sha256": "159013c51becffa2b18a507c867f96d55bf7861a9a3c62f823ee924116d924f4",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0046.dcm",
+      "sopInstanceUID": "2.25.230302720186749887345023785944702947227",
+      "instanceNumber": 46,
+      "sha256": "87ac770072e584ace57c7b6076431df44b13a03430569bbcd87f993a756b1e01",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0047.dcm",
+      "sopInstanceUID": "2.25.22501224967397444023899250862600136898",
+      "instanceNumber": 47,
+      "sha256": "b7d0e9ba28d3a0ce1fe2ad9db35dee120c2736b6faa2cb01e7bcd400a3d16769",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0048.dcm",
+      "sopInstanceUID": "2.25.56264363100708820616224032806991530679",
+      "instanceNumber": 48,
+      "sha256": "c3e9d6bde29ef54c12c55d155d35ebe42303b9e9c58a79971688e258be1c9f5a",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0049.dcm",
+      "sopInstanceUID": "2.25.199583128168761140680954537166938391533",
+      "instanceNumber": 49,
+      "sha256": "c449c9cbbc7b6969870527bd13e6015710c5ef178163bffcc308a7a736ac389f",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0050.dcm",
+      "sopInstanceUID": "2.25.57505565545385542395191536125018088115",
+      "instanceNumber": 50,
+      "sha256": "7283e87fab2f83eced8c8366706e1ccfe55f804ec7c9f277908300078dc321ba",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0051.dcm",
+      "sopInstanceUID": "2.25.52992120908016608037667036105326034228",
+      "instanceNumber": 51,
+      "sha256": "e6754ba05cff5eeeb123e1f000537cb1990a1d71d23d2c84dd1b15ca14d44b8e",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0052.dcm",
+      "sopInstanceUID": "2.25.24042173203392586487100381959115512834",
+      "instanceNumber": 52,
+      "sha256": "df297975ca6317144289c9f189795b4c9d4658e58c7d4cf9bec649fcaa49ff56",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0053.dcm",
+      "sopInstanceUID": "2.25.11634309485750129663953188602397368588",
+      "instanceNumber": 53,
+      "sha256": "50bbbfafe907b4d27144955e3ed151bc5f87b622c379d373fc16d121a6bc018c",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0054.dcm",
+      "sopInstanceUID": "2.25.252288392885772557442882860721416395335",
+      "instanceNumber": 54,
+      "sha256": "cc6bb09ab298b60a52df81e4a273c67f11479c52d1a917f36f2480a7aedce735",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0055.dcm",
+      "sopInstanceUID": "2.25.234299558458934404287496916060775207978",
+      "instanceNumber": 55,
+      "sha256": "b3519cca92bc07a80289971b5255610f67a2954e6e40a364fdc8cd1ea65ff2a5",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0056.dcm",
+      "sopInstanceUID": "2.25.207171530975563631969261846318595119171",
+      "instanceNumber": 56,
+      "sha256": "239c58f878a32882c751511114bc393181e0c48adf8b2da385afb46c94421524",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0057.dcm",
+      "sopInstanceUID": "2.25.141722825764035991677421152775662005390",
+      "instanceNumber": 57,
+      "sha256": "6927cb02deba6e23b89ae91d8a09dfaf542f4dc2690bbbc0fd77309a28e714c9",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0058.dcm",
+      "sopInstanceUID": "2.25.8410900849230530279896248125765005549",
+      "instanceNumber": 58,
+      "sha256": "eb098ecce90f19ff89e68a14756596519dc1545558f9dabbff4cda18e9324e38",
+      "bytes": 526166
+    },
+    {
+      "name": "CT.0059.dcm",
+      "sopInstanceUID": "2.25.162863796550192926774813346724710847118",
+      "instanceNumber": 59,
+      "sha256": "51a9e5a4662b78d1b2bde17bfda23f73a87d98c5ac2d8d198582119286eb9b04",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0060.dcm",
+      "sopInstanceUID": "2.25.282416901032786713105909868752714747570",
+      "instanceNumber": 60,
+      "sha256": "4b27de2d812f2291b96ccfae706bce65259ec3c914ceb73aae4a7aba74d48ed3",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0061.dcm",
+      "sopInstanceUID": "2.25.26086987834389033106876068330228625660",
+      "instanceNumber": 61,
+      "sha256": "c3a0d63ed45ddf22358ec13b667b5fe5763322c0b3f9c4f76fb7fa7f8090476a",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0062.dcm",
+      "sopInstanceUID": "2.25.208813902730643804682256381013537648047",
+      "instanceNumber": 62,
+      "sha256": "ca7386dc0b0c6f4a9844bd57dbd7c0c5821414805c93b7c1db7f8bc1a54b8031",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0063.dcm",
+      "sopInstanceUID": "2.25.271393472016054917871559582555608498098",
+      "instanceNumber": 63,
+      "sha256": "52fb982bc02f1f9e1085e51e67be2ee418d5875a541ad80860891b5978dc5724",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0064.dcm",
+      "sopInstanceUID": "2.25.214321241292237507897328326443880062560",
+      "instanceNumber": 64,
+      "sha256": "cf0dfbdef51a0386e9090f6aba586644d720566e662fb7ea34e7d0174b75e44f",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0065.dcm",
+      "sopInstanceUID": "2.25.57561785172433428514365052710428051749",
+      "instanceNumber": 65,
+      "sha256": "b5106591a6be9f1e1e2101d4fdabf535843aaf78b9495f627ba2e1036bc32847",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0066.dcm",
+      "sopInstanceUID": "2.25.49385145641357158864732720971743195836",
+      "instanceNumber": 66,
+      "sha256": "8c448659e5edc4495efb765fcad89c38617fc9b194db3e9ba721291839d309af",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0067.dcm",
+      "sopInstanceUID": "2.25.198505941490705517772552003741651793276",
+      "instanceNumber": 67,
+      "sha256": "19fbbfb10caa291ce67980220bc092da1e55dd5994c711f6115f2f4251d0bc57",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0068.dcm",
+      "sopInstanceUID": "2.25.168920352916966908012060428642202370056",
+      "instanceNumber": 68,
+      "sha256": "ddc7d8c1c0baf5138a1f0b752f0358b0d274a30ee6797c9c484bcb6f3360b1f5",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0069.dcm",
+      "sopInstanceUID": "2.25.56932835672450299031688567386022920278",
+      "instanceNumber": 69,
+      "sha256": "9ce4ef260fe96d70ae761f6b0852ffc7fccb46025b135b6264c84ebba90e6a70",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0070.dcm",
+      "sopInstanceUID": "2.25.313592620132757541006116498771435840921",
+      "instanceNumber": 70,
+      "sha256": "7816bc2f9661b512acde1e1448b706e10d84880a0bf6b82daf8e405ba3a19018",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0071.dcm",
+      "sopInstanceUID": "2.25.11047172174689361644576160366354547010",
+      "instanceNumber": 71,
+      "sha256": "5e3dafd1e4cf483869bb863f813b7fb526c35516874aad2e8d99ed2dc058ed00",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0072.dcm",
+      "sopInstanceUID": "2.25.236346896782291770526880534665349584012",
+      "instanceNumber": 72,
+      "sha256": "cb81cfcbfd423bb49b3ad5b7d3681d4c8a3899668eda7b45987472341736c121",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0073.dcm",
+      "sopInstanceUID": "2.25.147113770965386580874644310984921832944",
+      "instanceNumber": 73,
+      "sha256": "accc3500c0276f08b28774d27459f0bbf1b1b6b8abaefdcf6ecdd2f528e5c76a",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0074.dcm",
+      "sopInstanceUID": "2.25.170568174127589899045917487200812411216",
+      "instanceNumber": 74,
+      "sha256": "1eefaf048486fb1e142e8cfa8b43d42acb26fad0bd581e1738104048cbb2aaf6",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0075.dcm",
+      "sopInstanceUID": "2.25.194615593022794944089240211584500112912",
+      "instanceNumber": 75,
+      "sha256": "a9eed9d3e5f4fdad176349fc9fe52685edccba932c61980e256668940083fda5",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0076.dcm",
+      "sopInstanceUID": "2.25.58563073465587063513382001974181158932",
+      "instanceNumber": 76,
+      "sha256": "6d56ad5c8c72deb9b5eb78670c6ffc4c56b864c269a4b71e3330667e249876d5",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0077.dcm",
+      "sopInstanceUID": "2.25.37592505720353590752751302793157354372",
+      "instanceNumber": 77,
+      "sha256": "6b6124ee56a8b8632edb7bc62a1e8e9b8e15f64081137449d6581af473a56066",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0078.dcm",
+      "sopInstanceUID": "2.25.9787718113758659734133366265037849267",
+      "instanceNumber": 78,
+      "sha256": "189a3cf47d4943794b208fe6bdf11c113a576d7a322ece1162d8d94679f3cf6a",
+      "bytes": 526166
+    },
+    {
+      "name": "CT.0079.dcm",
+      "sopInstanceUID": "2.25.244837015370429943321230721994993040391",
+      "instanceNumber": 79,
+      "sha256": "74b7651d7f3820cfd3e82f15330a859f452b430d7bc89a092dbcc7ec62969fbe",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0080.dcm",
+      "sopInstanceUID": "2.25.138894234533485322983989145935911769680",
+      "instanceNumber": 80,
+      "sha256": "6dfe94e776fa73c080f01aee9647651b2edb2cfaa669420f5e51d6225c8e6611",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0081.dcm",
+      "sopInstanceUID": "2.25.287025769790813302709469301824026480137",
+      "instanceNumber": 81,
+      "sha256": "1ce86b7c9b41c17538cbf12f3eadb3ee12fd15119f0910032e15b87a9d2bb6b4",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0082.dcm",
+      "sopInstanceUID": "2.25.25877969560488256507311031776358466328",
+      "instanceNumber": 82,
+      "sha256": "085c272a56613874a5aa6a7cc96a7fe9df864641bb0f0d9e9ec299a4d4bcb91b",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0083.dcm",
+      "sopInstanceUID": "2.25.160671565494582007762136554702783004063",
+      "instanceNumber": 83,
+      "sha256": "6b390327e9c11375471d3e8cf4f98eb3d6286d724459a302e36266ba18fb7583",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0084.dcm",
+      "sopInstanceUID": "2.25.172488600641512982841604051178853896768",
+      "instanceNumber": 84,
+      "sha256": "4ed42193a7b14e022933fc8c3603088a05422d7485c15e4da714e8e1ff15f2ce",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0085.dcm",
+      "sopInstanceUID": "2.25.160324880968368491833647325781505140703",
+      "instanceNumber": 85,
+      "sha256": "b985b648528462d467412a6ad6c638cf87f4e79e12ebf22d3c315f6fda09ae7e",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0086.dcm",
+      "sopInstanceUID": "2.25.38634647175556963172516812704611477635",
+      "instanceNumber": 86,
+      "sha256": "109246039c6abea16b9f18ed7ed56f0704c36583ec6c79c0ebf11c4f3f492738",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0087.dcm",
+      "sopInstanceUID": "2.25.79688138117986416205508715834079416475",
+      "instanceNumber": 87,
+      "sha256": "116b73aaae175952078a0f7da2e8e0d77956f04dfa9630a1f1e27f3c9dd4d309",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0088.dcm",
+      "sopInstanceUID": "2.25.278308133522453962072551766339633372658",
+      "instanceNumber": 88,
+      "sha256": "d62c2b7a892b38211433caf61b53d32ac81367bef5f1814f01a5024b787ff74d",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0089.dcm",
+      "sopInstanceUID": "2.25.46918530384907055501168733131407991659",
+      "instanceNumber": 89,
+      "sha256": "437384a3fd0b2ee50a03e285761834b5ab90ebace998e2c10fd36d8bc0cb64fc",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0090.dcm",
+      "sopInstanceUID": "2.25.324759797013454609361835750296031014908",
+      "instanceNumber": 90,
+      "sha256": "04c5804a1bec05a3359b279b44a1042a65250250bd3cdd86d617cbb35d59a2be",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0091.dcm",
+      "sopInstanceUID": "2.25.139060340950272518019746809028514643401",
+      "instanceNumber": 91,
+      "sha256": "1a7218d46fa7dcaacdc5ce07124fefee5878288df5cef1f6c4526ed5c29e4c01",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0092.dcm",
+      "sopInstanceUID": "2.25.274328632948869138569727228422019219293",
+      "instanceNumber": 92,
+      "sha256": "4fd5a3bccff8b6db7983e914276ddf0b6ae7877d346725f71cf31a18acc302c5",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0093.dcm",
+      "sopInstanceUID": "2.25.106895355755279941845558941342626873090",
+      "instanceNumber": 93,
+      "sha256": "135cdf2509b3c7092b90fc886d41a3c96ec57177c475922cda5bc51b6668236a",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0094.dcm",
+      "sopInstanceUID": "2.25.49521862538078125034257028274593548626",
+      "instanceNumber": 94,
+      "sha256": "c188c6384eb2da124c62b19bb81d952fc47fe281a5d1dbce6936cc5fc1b61906",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0095.dcm",
+      "sopInstanceUID": "2.25.279357295134203350990992943640285698349",
+      "instanceNumber": 95,
+      "sha256": "b671d2f8f5d262edd91a8072e7b863b716afe55bf2c8fc56f14dbd1ed2b698ef",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0096.dcm",
+      "sopInstanceUID": "2.25.234428214977992017954888190814995802938",
+      "instanceNumber": 96,
+      "sha256": "d1bf9ec607f2ace52f073f7d9d22fa8f327eb26405cff015bfe528d57cc04fcc",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0097.dcm",
+      "sopInstanceUID": "2.25.202426304143620233895556245098946008422",
+      "instanceNumber": 97,
+      "sha256": "33643ddc4442ad893499ba78b3fbef1e2491975bf2a14b280a1dcc674fffe438",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0098.dcm",
+      "sopInstanceUID": "2.25.339646987562422612243158883875981442469",
+      "instanceNumber": 98,
+      "sha256": "fc5303e7254eaa507cb38bc013eb5ae307f03164a6b81d7b1535bdfc29e990f0",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0099.dcm",
+      "sopInstanceUID": "2.25.70360095772325997698132074065133140416",
+      "instanceNumber": 99,
+      "sha256": "797e3926317e4540d0f53abf8bf3d49a6e7b4ae6f4523e8152a55c5d8d99d70f",
+      "bytes": 526170
+    },
+    {
+      "name": "CT.0100.dcm",
+      "sopInstanceUID": "2.25.208529467763767766989650974451102437114",
+      "instanceNumber": 100,
+      "sha256": "77dce4f61c5c62396b1be294f37e504792cbe6ebd815739f9bf8818ab302f988",
+      "bytes": 526172
+    },
+    {
+      "name": "CT.0101.dcm",
+      "sopInstanceUID": "2.25.227257146519029825500209924884765926187",
+      "instanceNumber": 101,
+      "sha256": "680ba6f975b018ddb159f263e8718af5cb838955bb8f42487da82927e017799b",
+      "bytes": 526172
+    },
+    {
+      "name": "CT.0102.dcm",
+      "sopInstanceUID": "2.25.17488610928345322798078251030678671345",
+      "instanceNumber": 102,
+      "sha256": "96b3ac2b0f22b76c3ebc1521c329a0e3b09dc1a4d0c3f9eff661972c8300debc",
+      "bytes": 526172
+    },
+    {
+      "name": "CT.0103.dcm",
+      "sopInstanceUID": "2.25.26953187007683909278442181683841279541",
+      "instanceNumber": 103,
+      "sha256": "4643bb80b692fca5d89d0d0d5342cff1727b31f9c091cf6c0b01ca7fd0b7b6b6",
+      "bytes": 526172
+    },
+    {
+      "name": "CT.0104.dcm",
+      "sopInstanceUID": "2.25.273090611130654241434698741210459189495",
+      "instanceNumber": 104,
+      "sha256": "fc59c0639327e7531eea005d88367881bf1aadaecc3b8926fc9b9589f8bed1d1",
+      "bytes": 526172
+    }
+  ],
+  "worklist": [
+    {
+      "patient": "MORALES, RITA",
+      "mrn": "MRN-102938",
+      "accession": "RAD-21-088422",
+      "exam": "CT ABDOMEN PELVIS W",
+      "datetime": "2021-10-12 13:58",
+      "priors": 2,
+      "status": "Unread"
+    },
+    {
+      "patient": "KOWALSKI, STAN",
+      "mrn": "MRN-558201",
+      "accession": "RAD-21-088427",
+      "exam": "XR CHEST 2V",
+      "datetime": "2021-10-12 14:10",
+      "priors": 1,
+      "status": "Unread"
+    },
+    {
+      "patient": "CARTER, JAMES R",
+      "mrn": "MRN-884120",
+      "accession": "RAD-21-088431",
+      "exam": "CT CHEST W CONTRAST",
+      "datetime": "2021-10-12 14:32",
+      "priors": 1,
+      "status": "Unread",
+      "index": true
+    },
+    {
+      "patient": "THIBODEAUX, ANNE",
+      "mrn": "MRN-773320",
+      "accession": "RAD-21-088435",
+      "exam": "MR BRAIN WO+W",
+      "datetime": "2021-10-12 14:41",
+      "priors": 0,
+      "status": "Unread"
+    },
+    {
+      "patient": "OYELARAN, FEMI",
+      "mrn": "MRN-469115",
+      "accession": "RAD-21-088438",
+      "exam": "CT HEAD WO",
+      "datetime": "2021-10-12 14:49",
+      "priors": 3,
+      "status": "Unread"
+    },
+    {
+      "patient": "BRENNAN, MARGARET",
+      "mrn": "MRN-220574",
+      "accession": "RAD-21-088441",
+      "exam": "US ABDOMEN COMPLETE",
+      "datetime": "2021-10-12 15:02",
+      "priors": 0,
+      "status": "Unread"
+    }
+  ]
+}

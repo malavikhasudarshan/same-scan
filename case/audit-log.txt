@@ -1,0 +1,7 @@
+# PACS/RIS access log excerpt (synthetic). Establishes what was available at time of read.
+2021-10-12 14:33:51  PACS   RECEIVE  CT  acc=RAD-21-088431  images=104/104  src=CT-SCANNER-03
+2021-10-12 14:34:02  RIS    STATUS   acc=RAD-21-088431  -> COMPLETED/UNREAD
+2021-10-12 14:34:02  PACS   PREFETCH priors: XR CHEST 2V 2020-03-18 (acc=RAD-20-031222)  OK
+2021-10-12 14:34:02  PACS   PREFETCH priors: OUTSIDE CT CHEST 2019 (CD import)  NOT FOUND
+2021-10-12 16:41:17  PACS   OPEN     acc=RAD-21-088431  user=rad_reader_07  wks=RDG-WS-12
+2021-10-12 16:44:03  RIS    REPORT   acc=RAD-21-088431  status=FINAL  user=rad_reader_07
