@@ -1,5 +1,8 @@
 import type { CaseData, Chart, Inventory, Manifest, SourceMode, WorklistRow } from "./types";
 
+/** Deployment base path ("/" locally and on Netlify, "/same-scan/" on GitHub Pages). */
+export const BASE = import.meta.env.BASE_URL;
+
 /* ------------------------------------------------------------------ */
 /* FHIR helpers                                                        */
 /* ------------------------------------------------------------------ */
@@ -106,7 +109,7 @@ export async function buildImageIds(manifest: Manifest, mode: SourceMode): Promi
   return manifest.files
     .slice()
     .sort((a, b) => a.instanceNumber - b.instanceNumber)
-    .map((f) => `wadouri:/case/dicom/${f.name}`);
+    .map((f) => `wadouri:${BASE}case/dicom/${f.name}`);
 }
 
 /** Live worklist: real studies on the shared archive, with our injected case among them. */
@@ -145,9 +148,9 @@ export async function buildWorklist(manifest: Manifest, mode: SourceMode): Promi
 /* ------------------------------------------------------------------ */
 export async function loadCase(): Promise<CaseData> {
   const [manifest, inventory, fhir] = (await Promise.all([
-    fetch("/case/manifest.json").then((r) => r.json()),
-    fetch("/case/inventory.json").then((r) => r.json()),
-    fetch("/case/fhir.json").then((r) => r.json()),
+    fetch(`${BASE}case/manifest.json`).then((r) => r.json()),
+    fetch(`${BASE}case/inventory.json`).then((r) => r.json()),
+    fetch(`${BASE}case/fhir.json`).then((r) => r.json()),
   ])) as [Manifest, Inventory, any];
 
   const mode = await detectSource(manifest);

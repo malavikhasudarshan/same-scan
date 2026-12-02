@@ -12,6 +12,8 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   const apikey = env.SIIM_API_KEY ?? "";
   return {
+    // "/" for Netlify/local; set DEPLOY_BASE=/same-scan/ for GitHub Pages builds
+    base: env.DEPLOY_BASE ?? "/",
     plugins: [react(), viteCommonjs(), nodePolyfills({ include: ["events", "stream", "util"] })],
     optimizeDeps: {
       exclude: ["@cornerstonejs/dicom-image-loader"],
