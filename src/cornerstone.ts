@@ -8,7 +8,9 @@ export function initCornerstone(): Promise<void> {
   if (!ready) {
     ready = (async () => {
       await coreInit({ gpuTier: { tier: 2 } } as never); // skip network GPU benchmark
-      loaderInit({ maxWebWorkers: 2 });
+      // Legacy metadata provider: the v5 "naturalized registry" path fails to surface
+      // uncompressed pixel data for some Part 10 files; the classic path is battle-tested.
+      loaderInit({ maxWebWorkers: 2, useLegacyMetadataProvider: true } as never);
     })();
   }
   return ready;
