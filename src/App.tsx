@@ -3,6 +3,7 @@ import type { CaseData, EhrSkin, PacsSkin } from "./types";
 import { loadCase } from "./data";
 import { DemoBar } from "./components/DemoBar";
 import { InventoryDrawer } from "./components/InventoryDrawer";
+import { ResultsView } from "./components/ResultsView";
 import { EpicChart } from "./ehr/EpicChart";
 import { CernerChart } from "./ehr/CernerChart";
 import { MeditechChart } from "./ehr/MeditechChart";
@@ -11,7 +12,7 @@ import { PacsView } from "./pacs/PacsView";
 export default function App() {
   const [data, setData] = useState<CaseData | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [view, setView] = useState<"pacs" | "ehr">("ehr");
+  const [view, setView] = useState<"pacs" | "ehr" | "results">("ehr");
   const [ehrSkin, setEhrSkin] = useState<EhrSkin>("epic");
   const [pacsSkin, setPacsSkin] = useState<PacsSkin>("sectra");
   const [reveal, setReveal] = useState(false);
@@ -71,6 +72,8 @@ export default function App() {
           ) : (
             <MeditechChart data={data} onOpenPacs={openInPacs} notify={notify} />
           )
+        ) : view === "results" ? (
+          <ResultsView inventory={data.inventory} manifest={data.manifest} />
         ) : (
           <PacsView
             skin={pacsSkin}

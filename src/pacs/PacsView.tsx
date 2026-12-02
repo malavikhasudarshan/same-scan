@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { CaseData, PacsSkin } from "../types";
 import { Worklist } from "../components/Worklist";
 import { CTViewer, type ViewerTool } from "../components/CTViewer";
+import { ReportPanel } from "../components/ReportPanel";
 
 interface Props {
   skin: PacsSkin;
@@ -14,7 +15,7 @@ interface Props {
 
 interface ToolDef {
   label: string;
-  kind: ViewerTool | "reset" | "static";
+  kind: ViewerTool | "reset" | "report" | "static";
 }
 
 const SKIN_META: Record<PacsSkin, { title: string; tools: ToolDef[] }> = {
@@ -30,7 +31,7 @@ const SKIN_META: Record<PacsSkin, { title: string; tools: ToolDef[] }> = {
       { label: "Measure", kind: "static" },
       { label: "Annotate", kind: "static" },
       { label: "Priors", kind: "static" },
-      { label: "Report", kind: "static" },
+      { label: "Report", kind: "report" },
     ],
   },
   vue: {
@@ -44,7 +45,7 @@ const SKIN_META: Record<PacsSkin, { title: string; tools: ToolDef[] }> = {
       { label: "Reset", kind: "reset" },
       { label: "Measure", kind: "static" },
       { label: "Key image", kind: "static" },
-      { label: "Report", kind: "static" },
+      { label: "Report", kind: "report" },
     ],
   },
   visage: {
@@ -58,7 +59,7 @@ const SKIN_META: Record<PacsSkin, { title: string; tools: ToolDef[] }> = {
       { label: "W/L", kind: "wl" },
       { label: "Reset", kind: "reset" },
       { label: "ROI", kind: "static" },
-      { label: "Dictate", kind: "static" },
+      { label: "Dictate", kind: "report" },
     ],
   },
 };
@@ -68,6 +69,7 @@ export function PacsView({ skin, data, reveal, studyOpen, setStudyOpen, notify }
   const s = data.manifest.study;
   const [tool, setTool] = useState<ViewerTool>("wl");
   const [resetKey, setResetKey] = useState(0);
+  const [reportOpen, setReportOpen] = useState(false);
 
   const onTool = (t: ToolDef) => {
     if (!studyOpen) {
@@ -76,6 +78,7 @@ export function PacsView({ skin, data, reveal, studyOpen, setStudyOpen, notify }
     }
     if (t.kind === "static") notify(`${t.label}: static in this build`);
     else if (t.kind === "reset") setResetKey((k) => k + 1);
+    else if (t.kind === "report") setReportOpen(true);
     else setTool(t.kind);
   };
 
@@ -144,6 +147,8 @@ export function PacsView({ skin, data, reveal, studyOpen, setStudyOpen, notify }
           {data.mode === "siim" ? "Archive: SIIM DICOMweb (QIDO/WADO-RS)" : "Archive: local replication package"}
         </span>
       </div>
+
+      {reportOpen && <ReportPanel onClose={() => setReportOpen(false)} notify={notify} />}
     </div>
   );
 }

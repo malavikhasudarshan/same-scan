@@ -464,7 +464,7 @@
         "identifier": [
           {
             "system": "urn:dicom:uid",
-            "value": "urn:oid:2.25.130501331391382295640587555772290291386"
+            "value": "urn:oid:2.25.47463069566149230297037597176173576320"
           },
           {
             "system": "urn:ehr:accession",
@@ -482,7 +482,7 @@
         "numberOfInstances": 133,
         "series": [
           {
-            "uid": "2.25.206521638956979203692440235323179933319",
+            "uid": "2.25.145762524264333921374782150606952664753",
             "number": 2,
             "modality": {
               "system": "http://dicom.nema.org/resources/ontology/DCM",

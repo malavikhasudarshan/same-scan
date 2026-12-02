@@ -67,7 +67,7 @@ export function writePackage(out, p) {
   const seriesHash = sha256(Buffer.concat(p.files.map((f) => Buffer.from(f.sha256, "hex"))));
 
   const inventory = {
-    case: "VALID-R-0147",
+    case: "SS-R-0147",
     title: "Replicated read package: CT chest, 2021-10-12",
     generatedAt: now,
     attestation:

@@ -1,0 +1,11 @@
+[build]
+  command = "npm run fetch-case && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[headers]]
+  for = "/case/dicom/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
