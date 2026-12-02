@@ -19,7 +19,7 @@ interface Read {
 }
 
 /**
- * Demo panel of 5 completed blinded reads. In production these come from the
+ * Demo panel of 10 completed blinded reads. In production these come from the
  * reader portal; counts are computed against the pre-registered criterion.
  * Excerpts are built from the expert-annotation ground truth in the manifest
  * so they always match the loaded case.
@@ -59,6 +59,36 @@ function buildReads(manifest: Manifest): Read[] {
       readDate: "2026-11-21", minutes: 13,
       excerpt: `Subtle ${mm} mm nodule in the ${loc}. Recommend follow-up CT; correlate with any prior imaging.`,
       flagged: true,
+    },
+    {
+      id: "R-06", setting: "Teleradiology group", subspecialty: "General", years: 15, state: "AZ",
+      readDate: "2026-11-21", minutes: 7,
+      excerpt: "Clear lungs bilaterally. Stable-appearing mediastinum. No acute findings to report.",
+      flagged: false,
+    },
+    {
+      id: "R-07", setting: "Community hospital", subspecialty: "Thoracic", years: 9, state: "MN",
+      readDate: "2026-11-22", minutes: 12,
+      excerpt: `Small ${mm} mm pulmonary nodule, ${loc}. Fleischner follow-up per risk category; prior comparison advised.`,
+      flagged: true,
+    },
+    {
+      id: "R-08", setting: "Private practice", subspecialty: "Body imaging", years: 19, state: "GA",
+      readDate: "2026-11-22", minutes: 8,
+      excerpt: "Mild dependent atelectasis. No consolidation or effusion. Otherwise unremarkable chest CT.",
+      flagged: false,
+    },
+    {
+      id: "R-09", setting: "Academic medical center", subspecialty: "Cardiothoracic", years: 6, state: "MA",
+      readDate: "2026-11-23", minutes: 14,
+      excerpt: `Faint ${mm} mm opacity in the ${loc} (image ${n.centerSlice + 1}); indeterminate, follow-up imaging suggested.`,
+      flagged: true,
+    },
+    {
+      id: "R-10", setting: "Veterans hospital", subspecialty: "General", years: 26, state: "CO",
+      readDate: "2026-11-24", minutes: 5,
+      excerpt: "Emphysematous changes consistent with smoking history. No dominant mass or acute process.",
+      flagged: false,
     },
   ];
 }
@@ -138,7 +168,7 @@ export function ResultsView({ inventory, manifest }: Props) {
           ))}
           {saved?.text && (
             <tr className="own">
-              <td><b>R-06</b></td>
+              <td><b>R-11</b></td>
               <td colSpan={5}>This browser only · {saved.signedAt ? "Signed" : "Draft"} · Excluded from simulated count</td>
               <td>{saved.savedAt.slice(0, 10)}</td>
               <td>-</td>
