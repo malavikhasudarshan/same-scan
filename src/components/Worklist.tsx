@@ -23,7 +23,7 @@ export function Worklist({ rows, reveal, onOpen, title }: Props) {
   return (
     <div className="worklist">
       <div className="wl-head">
-        <span>{title ?? "Reading worklist — Unread"}</span>
+        <span>{title ?? "Unread worklist"}</span>
         <span className="wl-count">{rows.length} studies</span>
       </div>
       <table>
@@ -45,12 +45,12 @@ export function Worklist({ rows, reveal, onOpen, title }: Props) {
               <td>{r.exam}</td>
               <td>{r.datetime}</td>
               <td>{r.priors}</td>
-              <td>{blocked === r.accession ? "— demo: routine case —" : r.status}</td>
+              <td>{blocked === r.accession ? "(routine case, not part of this demo)" : r.status}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      <div className="wl-foot">Double-click a study to open. Only the replicated case opens in this demo.</div>
+      <div className="wl-foot">Double-click a study to open it. Only the replicated case opens in this build.</div>
     </div>
   );
 }

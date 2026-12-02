@@ -51,9 +51,8 @@ export default function App() {
         onInventory={() => setInvOpen(true)}
       />
       <div className="ribbon">
-        Replicated read environment — context frozen at T₀ ={" "}
-        {data.manifest.study.dateIso} 14:32 (receipt-log verified) · blinded reader sees
-        pseudonymous patient only
+        Reader environment reconstructed as of {data.manifest.study.dateIso} 14:32 (T0, receipt-log
+        verified). The reader sees the pseudonymous patient only.
       </div>
       <main className="stage">
         {view === "ehr" ? (
@@ -76,9 +75,9 @@ export default function App() {
       </main>
       <InventoryDrawer open={invOpen} onClose={() => setInvOpen(false)} inventory={data.inventory} manifest={data.manifest} />
       <footer className="disclaimer">
-        All patients and data are synthetic or de-identified public research data. Interface skins are
-        generic vendor-inspired look-alikes for demonstration only — not affiliated with or endorsed by Epic,
-        Oracle Health, MEDITECH, Sectra, Philips, or Visage. Imaging derived from LIDC-IDRI (TCIA), CC BY 3.0.
+        All patients and clinical data are synthetic or de-identified public research data. Interface skins
+        are generic look-alikes for demonstration purposes and are not affiliated with or endorsed by Epic,
+        Oracle Health, MEDITECH, Sectra, Philips, or Visage. Imaging: LIDC-IDRI via TCIA, CC BY 3.0.
       </footer>
     </div>
   );

@@ -66,7 +66,7 @@ export function parseChart(bundle: AnyRes, manifest: Manifest): Chart {
 }
 
 /* ------------------------------------------------------------------ */
-/* DICOMweb (QIDO) helpers — used in live SIIM mode                    */
+/* DICOMweb (QIDO) helpers used in live SIIM mode                      */
 /* ------------------------------------------------------------------ */
 const QIDO_HEADERS = { Accept: "application/dicom+json" };
 const tag = (o: any, t: string) => o?.[t]?.Value?.[0];
@@ -121,10 +121,10 @@ export async function buildWorklist(manifest: Manifest, mode: SourceMode): Promi
         const time = ((tag(st, "00080030") ?? "") as string).slice(0, 4);
         return {
           patient: isIndex ? manifest.patient.display : pn(st, "00100010") || "UNKNOWN",
-          mrn: tag(st, "00100020") ?? "—",
-          accession: tag(st, "00080050") ?? "—",
+          mrn: tag(st, "00100020") ?? "-",
+          accession: tag(st, "00080050") ?? "-",
           exam: tag(st, "00081030") ?? tag(st, "00080061") ?? "STUDY",
-          datetime: date ? `${date.slice(0, 4)}-${date.slice(4, 6)}-${date.slice(6, 8)} ${time.slice(0, 2)}:${time.slice(2, 4)}` : "—",
+          datetime: date ? `${date.slice(0, 4)}-${date.slice(4, 6)}-${date.slice(6, 8)} ${time.slice(0, 2)}:${time.slice(2, 4)}` : "-",
           priors: isIndex ? 1 : 0,
           status: "Unread",
           index: isIndex,

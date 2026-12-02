@@ -109,8 +109,13 @@ const nodule = {
   sliceStart: Math.min(...sliceIdxs),
   sliceEnd: Math.max(...sliceIdxs),
   radiusPx: Math.max(4, Math.ceil(Math.sqrt(maxArea / Math.PI))),
-  description: "Nodule 1 per LIDC-IDRI expert annotation (DICOM SEG ground truth)",
+  description: "",
 };
+{
+  const spacing = Number(slices[0].PixelSpacing[0]);
+  const eqDiamMm = Math.round(2 * Math.sqrt(maxArea / Math.PI) * spacing);
+  nodule.description = `Target lesion (expert SEG consensus): solid nodule, posterior left lung, ~${eqDiamMm} mm`;
+}
 console.log(`  nodule: slices ${nodule.sliceStart + 1}–${nodule.sliceEnd + 1}, px(${nodule.col},${nodule.row}), r≈${nodule.radiusPx}px`);
 
 /* ------------------------------------------------------------------ */

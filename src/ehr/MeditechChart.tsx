@@ -35,7 +35,7 @@ export function MeditechChart({ data, onOpenPacs }: Props) {
               <b>{m.study.StudyDescription}</b>
               <div className="muted">{m.study.dateIso} 14:32 · Acc {m.study.AccessionNumber}</div>
             </div>
-            <div className="mt-status">Images available · unreported</div>
+            <div className="mt-status">Completed, unreported</div>
             <button className="mt-btn" onClick={onOpenPacs}>Open in PACS</button>
           </div>
           <div className="mt-row">
@@ -70,7 +70,7 @@ export function MeditechChart({ data, onOpenPacs }: Props) {
         </div>
 
         <div className="mt-card">
-          <div className="mt-card-head">Labs — 2021-10-05</div>
+          <div className="mt-card-head">Labs (2021-10-05)</div>
           <table className="mt-labs">
             <tbody>
               {c.labs.map((l) => (

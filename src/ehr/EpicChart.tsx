@@ -32,23 +32,23 @@ export function EpicChart({ data, onOpenPacs }: Props) {
 
       <div className="epic-main">
         <div className="epic-tabs">
-          {["Chart Review", "Results Review", "Imaging", "Notes", "Orders", "Medications"].map((t, i) => (
-            <span key={t} className={`etab ${i === 2 ? "active" : ""}`}>{t}</span>
+          {["Encounters", "Notes", "Labs", "Imaging", "Cardiology", "Media", "Misc"].map((t) => (
+            <span key={t} className={`etab ${t === "Imaging" ? "active" : ""}`}>{t}</span>
           ))}
         </div>
 
         <div className="epic-content">
           <section className="panel">
-            <h3>Imaging — chronological</h3>
+            <h3>Imaging</h3>
             <table className="grid">
               <thead><tr><th>Date</th><th>Exam</th><th>Status</th><th>Accession</th><th></th></tr></thead>
               <tbody>
                 <tr className="pending">
                   <td>{m.study.dateIso}</td>
                   <td>{m.study.StudyDescription}</td>
-                  <td><b>Images available — report pending (assigned to reviewer)</b></td>
+                  <td><b>Final images available, report pending</b></td>
                   <td>{m.study.AccessionNumber}</td>
-                  <td><button className="epic-btn" onClick={onOpenPacs}>Open images ▶</button></td>
+                  <td><button className="epic-btn" onClick={onOpenPacs}>Open images</button></td>
                 </tr>
                 <tr>
                   <td>{c.prior?.date}</td>
@@ -61,13 +61,13 @@ export function EpicChart({ data, onOpenPacs }: Props) {
             </table>
 
             <div className="order-box">
-              <h4>Order · CPT {c.order?.cpt}</h4>
+              <h4>Order detail · CPT {c.order?.cpt}</h4>
               <p><b>Reason for exam:</b> {c.order?.reason}</p>
               <p><b>Ordering provider:</b> {c.order?.requester} · {c.order?.authoredOn}</p>
             </div>
 
             <div className="report-box">
-              <h4>Prior report — {c.prior?.title} ({c.prior?.date})</h4>
+              <h4>Prior report: {c.prior?.title} ({c.prior?.date})</h4>
               <pre>{c.prior?.conclusion}</pre>
               <div className="signer">Electronically signed · {c.prior?.performer}</div>
             </div>

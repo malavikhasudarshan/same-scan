@@ -63,7 +63,7 @@ export function PacsView({ skin, data, reveal, studyOpen, setStudyOpen }: Props)
               <div className="chip-modality">XR</div>
               <div className="chip-info">
                 <div>PRIOR: CHEST 2V (2020)</div>
-                <div>report only — see EHR</div>
+                <div>report in EHR</div>
               </div>
             </div>
           </aside>
@@ -74,7 +74,7 @@ export function PacsView({ skin, data, reveal, studyOpen, setStudyOpen }: Props)
       )}
 
       <div className="pacs-statusbar">
-        <span>{studyOpen ? `${data.manifest.patient.display} · Acc ${s.AccessionNumber}` : "Worklist — Unread"}</span>
+        <span>{studyOpen ? `${data.manifest.patient.display} · Acc ${s.AccessionNumber}` : "Worklist: Unread"}</span>
         <span>
           {data.mode === "siim" ? "Archive: SIIM DICOMweb (QIDO/WADO-RS)" : "Archive: local replication package"}
         </span>

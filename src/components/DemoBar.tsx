@@ -18,7 +18,7 @@ export function DemoBar({ view, setView, ehrSkin, setEhrSkin, pacsSkin, setPacsS
     <header className="demobar">
       <div className="brand">
         <span className="brand-mark">VALID</span>
-        <span className="brand-sub">Blinded Read Replication — RSNA Hackathon demo</span>
+        <span className="brand-sub">Blinded read replication for malpractice defense</span>
       </div>
 
       <div className="demobar-controls">
@@ -41,7 +41,7 @@ export function DemoBar({ view, setView, ehrSkin, setEhrSkin, pacsSkin, setPacsS
           </select>
         )}
 
-        <label className={`reveal ${reveal ? "on" : ""}`} title="What the reader sees vs. what counsel sees">
+        <label className={`reveal ${reveal ? "on" : ""}`} title="Toggle between what the reader sees and what counsel sees">
           <input type="checkbox" checked={reveal} onChange={(e) => setReveal(e.target.checked)} />
           Counsel view
         </label>
@@ -49,7 +49,7 @@ export function DemoBar({ view, setView, ehrSkin, setEhrSkin, pacsSkin, setPacsS
         <button className="inv-btn" onClick={onInventory}>Case inventory</button>
 
         <span className={`source ${mode}`}>
-          {mode === "siim" ? "LIVE · SIIM DICOMweb/FHIR" : "LOCAL · bundled package"}
+          {mode === "siim" ? "LIVE: SIIM DICOMweb + FHIR" : "LOCAL: bundled package"}
         </span>
       </div>
     </header>

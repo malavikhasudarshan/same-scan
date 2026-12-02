@@ -22,8 +22,8 @@ export const STUDY = {
   time: "143207",
   dateIso: "2021-10-12",
   accession: "RAD-21-088431",
-  description: "CT CHEST WO CONTRAST",
-  seriesDescription: "CHEST AXIAL LUNG",
+  description: "CT CHEST W CONTRAST",
+  seriesDescription: "CHEST AXIAL 2.5MM",
   referring: "NGUYEN^PETER^MD",
   institution: "GENERAL HOSPITAL",
 };
@@ -48,12 +48,12 @@ export function writePackage(out, p) {
     `PID|1||${PATIENT.id}^^^GENHOSP^MR||${PATIENT.name}||${PATIENT.birthDate}|${PATIENT.sex}`,
     `PV1|1|O|PULM CLINIC^^01`,
     `ORC|NW|ORD-553201|${STUDY.accession}||SC||^^^20211012143200`,
-    `OBR|1|ORD-553201|${STUDY.accession}|71250^CT CHEST WO CONTRAST^C4|||20211012143200|||||||||${STUDY.referring}||||||||CT|||^^^20211012^^R||||Persistent cough x6 weeks; 30 pack-year former smoker`,
+    `OBR|1|ORD-553201|${STUDY.accession}|71260^CT CHEST W CONTRAST^C4|||20211012143200|||||||||${STUDY.referring}||||||||CT|||^^^20211012^^R||||Persistent cough x6 weeks; 30 pack-year former smoker`,
   ].join("\r\n");
   writeFileSync(join(out, "order.hl7"), hl7);
 
   const audit = [
-    "# PACS/RIS access-log excerpt (synthetic) — establishes what was available at time of read",
+    "# PACS/RIS access log excerpt (synthetic). Establishes what was available at time of read.",
     "2021-10-12 14:33:51  PACS   RECEIVE  CT  acc=RAD-21-088431  images=" + p.geometry.instanceCount + "/" + p.geometry.instanceCount + "  src=CT-SCANNER-03",
     "2021-10-12 14:34:02  RIS    STATUS   acc=RAD-21-088431  -> COMPLETED/UNREAD",
     "2021-10-12 14:34:02  PACS   PREFETCH priors: XR CHEST 2V 2020-03-18 (acc=RAD-20-031222)  OK",
@@ -68,7 +68,7 @@ export function writePackage(out, p) {
 
   const inventory = {
     case: "VALID-R-0147",
-    title: "Replicated read package — CT chest, 2021-10-12",
+    title: "Replicated read package: CT chest, 2021-10-12",
     generatedAt: now,
     attestation:
       "Each item lists source system, retrieval standard, timestamp, and SHA-256. " +
@@ -82,7 +82,7 @@ export function writePackage(out, p) {
       { id: "audit", label: "PACS/RIS receipt + access log (availability at T0)", source: "PACS audit trail", standard: "ATNA/syslog export", retrievedAt: now, sha256: sha256(Buffer.from(audit)), status: "verified" },
       ...(p.extraInventoryItems ?? []),
       { id: "gsps", label: "Saved presentation state / hanging protocol", source: "PACS", standard: "DICOM GSPS", retrievedAt: null, sha256: null, status: "partial", note: "Reader's workstation preset was not archived; default lung/mediastinal presets substituted and disclosed." },
-      { id: "outside-prior", label: "Outside CT chest (2019, CD import)", source: "—", standard: "—", retrievedAt: null, sha256: null, status: "missing", note: "Referenced in the 2021 clinical note; never ingested into PACS. Absence disclosed to all parties; also absent for replicated readers." },
+      { id: "outside-prior", label: "Outside CT chest (2019, CD import)", source: "n/a", standard: "n/a", retrievedAt: null, sha256: null, status: "missing", note: "Referenced in the 2021 clinical note; never ingested into PACS. Absence disclosed to all parties; also absent for replicated readers." },
     ],
   };
   writeFileSync(join(out, "inventory.json"), JSON.stringify(inventory, null, 2));
@@ -112,10 +112,11 @@ export function writePackage(out, p) {
     readingContext: {
       reason: "Persistent cough x6 weeks; 30 pack-year former smoker. Evaluate.",
       note:
-        "PULMONOLOGY CLINIC — 2021-10-05\n" +
+        "PULMONOLOGY CLINIC NOTE 2021-10-05\n" +
         "62M, former smoker (30 pack-years, quit 2015), presents with persistent dry cough x6 weeks. " +
         "No fever, hemoptysis, or weight loss. Mild COPD on albuterol PRN. Exam: scattered end-expiratory " +
-        "wheeze, otherwise clear. Plan: CT chest without contrast; follow up after imaging.\n— P. Nguyen, MD",
+        "wheeze, otherwise clear. Renal function adequate for contrast (Cr 0.98). Plan: CT chest with " +
+        "contrast; return visit after imaging.\n- P. Nguyen, MD",
     },
     files: p.files,
     worklist: [
@@ -197,7 +198,7 @@ function buildFhir(p) {
       {
         resource: {
           resourceType: "ServiceRequest", id: "order-ct-chest", status: "completed", intent: "order",
-          code: { coding: [{ system: "http://www.ama-assn.org/go/cpt", code: "71250", display: "CT CHEST WO CONTRAST" }], text: STUDY.description },
+          code: { coding: [{ system: "http://www.ama-assn.org/go/cpt", code: "71260", display: "CT CHEST W CONTRAST" }], text: STUDY.description },
           subject: { reference: `Patient/${PT_ID}` },
           authoredOn: "2021-10-05T12:30:45Z",
           requester: { display: "Peter Nguyen, MD (Pulmonology)" },

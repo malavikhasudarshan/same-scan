@@ -399,11 +399,11 @@
           "coding": [
             {
               "system": "http://www.ama-assn.org/go/cpt",
-              "code": "71250",
-              "display": "CT CHEST WO CONTRAST"
+              "code": "71260",
+              "display": "CT CHEST W CONTRAST"
             }
           ],
-          "text": "CT CHEST WO CONTRAST"
+          "text": "CT CHEST W CONTRAST"
         },
         "subject": {
           "reference": "Patient/blinded-case-r0147"
@@ -464,7 +464,7 @@
         "identifier": [
           {
             "system": "urn:dicom:uid",
-            "value": "urn:oid:2.25.77945018318081093522562227544448786100"
+            "value": "urn:oid:2.25.130501331391382295640587555772290291386"
           },
           {
             "system": "urn:ehr:accession",
@@ -477,18 +477,18 @@
             "code": "CT"
           }
         ],
-        "description": "CT CHEST WO CONTRAST",
+        "description": "CT CHEST W CONTRAST",
         "numberOfSeries": 1,
         "numberOfInstances": 133,
         "series": [
           {
-            "uid": "2.25.159712573563908422679862319336294402903",
+            "uid": "2.25.206521638956979203692440235323179933319",
             "number": 2,
             "modality": {
               "system": "http://dicom.nema.org/resources/ontology/DCM",
               "code": "CT"
             },
-            "description": "CHEST AXIAL LUNG",
+            "description": "CHEST AXIAL 2.5MM",
             "numberOfInstances": 133,
             "bodySite": {
               "display": "Chest"

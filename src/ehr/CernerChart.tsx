@@ -12,10 +12,10 @@ export function CernerChart({ data, onOpenPacs }: Props) {
   return (
     <div className="ehr skin-cerner">
       <div className="pc-titlebar">
-        {c.patient.name} — Opened by rad_reviewer_03 — PowerChart-style (demo)
+        {c.patient.name} - Opened by rad_reviewer_03 - PowerChart-style (demo)
       </div>
       <div className="pc-menubar">
-        {["Task", "Edit", "View", "Patient", "Chart", "Links", "Navigation", "Help"].map((mi) => (
+        {["Task", "Edit", "View", "Patient", "Chart", "Links", "Notifications", "Navigation", "Help"].map((mi) => (
           <span key={mi}>{mi}</span>
         ))}
       </div>
@@ -34,21 +34,21 @@ export function CernerChart({ data, onOpenPacs }: Props) {
       <div className="pc-body">
         <nav className="pc-menu">
           <div className="pc-menu-title">Menu</div>
-          {["Results Review", "Documents", "Orders", "Medication List", "Problems & Diagnoses", "Histories", "Notes", "Form Browser"].map((item, i) => (
+          {["Results Review", "Documentation", "Orders", "Medication List", "Problem List", "Allergies", "Histories", "MAR Summary", "Form Browser"].map((item, i) => (
             <div key={item} className={`pc-item ${i === 0 ? "active" : ""}`}>{item}</div>
           ))}
         </nav>
 
         <div className="pc-content">
           <div className="pc-section">
-            <div className="pc-section-head">Results Review — Radiology</div>
+            <div className="pc-section-head">Results Review - Radiology</div>
             <table className="pc-table">
               <thead><tr><th>Event date</th><th>Procedure</th><th>Status</th><th>Accession</th><th></th></tr></thead>
               <tbody>
                 <tr className="pending">
                   <td>{m.study.dateIso} 14:32</td>
                   <td>{m.study.StudyDescription}</td>
-                  <td>Exam completed — dictation pending</td>
+                  <td>Completed / Unreported</td>
                   <td>{m.study.AccessionNumber}</td>
                   <td><button className="pc-btn" onClick={onOpenPacs}>View images</button></td>
                 </tr>
@@ -77,7 +77,7 @@ export function CernerChart({ data, onOpenPacs }: Props) {
             </div>
 
             <div className="pc-section">
-              <div className="pc-section-head">Laboratory — recent</div>
+              <div className="pc-section-head">Laboratory - recent</div>
               <table className="pc-table labs">
                 <tbody>
                   {c.labs.map((l) => (

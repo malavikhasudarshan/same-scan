@@ -225,10 +225,10 @@ pre { white-space: pre-wrap; margin: 0; font-family: inherit; }
 .skin-cerner { background: #d6d3ce; color: #1c1c1c; display: flex; flex-direction: column; }
 .pc-titlebar { background: linear-gradient(#3a6ea5, #27517e); color: #fff; padding: 5px 10px; font-size: 12px; }
 .pc-menubar { background: #ece9d8; padding: 3px 8px; display: flex; gap: 14px; font-size: 12px; border-bottom: 1px solid #b8b4a9; }
-.pc-banner { background: #27517e; color: #fff; padding: 7px 12px; }
+.pc-banner { background: #e9e7df; color: #1c1c1c; padding: 7px 12px; border-bottom: 1px solid #b8b4a9; }
 .pc-banner-name { font-weight: 700; font-size: 14px; }
 .pc-banner-grid { display: flex; gap: 18px; font-size: 11.5px; margin-top: 3px; flex-wrap: wrap; }
-.pc-banner-grid .alert { color: #ffd9a0; font-weight: 600; }
+.pc-banner-grid .alert { color: #9e2b25; font-weight: 700; }
 .pc-body { flex: 1; display: flex; min-height: 0; }
 .pc-menu { width: 185px; background: #ece9d8; border-right: 1px solid #b8b4a9; padding: 6px 0; flex-shrink: 0; }
 .pc-menu-title { font-weight: 700; padding: 4px 12px; font-size: 11px; color: #5a564c; text-transform: uppercase; }
