@@ -464,7 +464,7 @@
         "identifier": [
           {
             "system": "urn:dicom:uid",
-            "value": "urn:oid:2.25.261167166279246195318634202103523024717"
+            "value": "urn:oid:2.25.155633927667524235221054061178781528721"
           },
           {
             "system": "urn:ehr:accession",
@@ -482,13 +482,13 @@
         "numberOfInstances": 104,
         "series": [
           {
-            "uid": "2.25.272564141238652172085312700211037130348",
+            "uid": "2.25.121407712908708078617129620958029704918",
             "number": 2,
             "modality": {
               "system": "http://dicom.nema.org/resources/ontology/DCM",
               "code": "CT"
             },
-            "description": "CHEST AXIAL 2.5MM",
+            "description": "CHEST AXIAL 3MM",
             "numberOfInstances": 104,
             "bodySite": {
               "display": "Chest"
